@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 152" width="720" height="152" role="img" aria-labelledby="title detail">
+  <title id="title">Empat pilihan posisi Mac B terhadap Mac A</title>
+  <desc id="detail">Kursor dapat menyeberang dua arah lewat tepi yang berhadapan. B dapat ditempatkan di kiri, kanan, atas, atau bawah A.</desc>
+  <style>
+    text { font: 650 18px system-ui, sans-serif; text-anchor: middle }
+    .label { fill: #132749; font-size: 16px; font-weight: 550 }
+    .double { stroke: #3d546d }
+    @media (prefers-color-scheme: dark) {
+      .label { fill: #edf4f9 }
+      .double { stroke: #ccdae6 }
+    }
+  </style>
+  <defs>
+    <g id="a">
+      <rect width="64" height="44" rx="6" fill="#0b3375" stroke="#5284bf" stroke-width="1.5"/>
+      <text x="32" y="29" fill="white">A</text>
+    </g>
+    <g id="b">
+      <rect width="64" height="44" rx="6" fill="#28e3c0" stroke="#079786" stroke-width="1.5"/>
+      <text x="32" y="29" fill="#042d3c">B</text>
+    </g>
+    <path class="double" id="across" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="none" d="M-8 0H8M-4 -4L-8 0L-4 4M4 -4L8 0L4 4"/>
+  </defs>
+  <g transform="translate(90 59)">
+    <use href="#b" x="-78" y="-22"/>
+    <use href="#across"/>
+    <use href="#a" x="14" y="-22"/>
+    <text class="label" y="82">Kiri</text>
+  </g>
+  <g transform="translate(270 59)">
+    <use href="#a" x="-78" y="-22"/>
+    <use href="#across"/>
+    <use href="#b" x="14" y="-22"/>
+    <text class="label" y="82">Kanan</text>
+  </g>
+  <g transform="translate(450 59)">
+    <use href="#b" x="-32" y="-57"/>
+    <use href="#across" transform="rotate(90)"/>
+    <use href="#a" x="-32" y="13"/>
+    <text class="label" y="82">Atas</text>
+  </g>
+  <g transform="translate(630 59)">
+    <use href="#a" x="-32" y="-57"/>
+    <use href="#across" transform="rotate(90)"/>
+    <use href="#b" x="-32" y="13"/>
+    <text class="label" y="82">Bawah</text>
+  </g>
+</svg>
