@@ -9,7 +9,7 @@ Seseorang yang bekerja dengan dua Mac ingin memakai satu mouse tanpa berganti pe
 | Kebutuhan pengguna | Usulan untuk versi pertama |
 | --- | --- |
 | Satu aplikasi, mudah dipasang | Satu `MouseLane.app` dari satu DMG. Salin ke Applications di masing-masing Mac. Pengguna memilih peran saat membuka aplikasi. |
-| Sangat ringan | Aplikasi menu bar berbasis Swift dan AppKit, tanpa layanan latar terpisah, runtime tambahan, atau server. Ukur CPU, memori, dan ukuran rilis per Mac. |
+| Sangat ringan | Aplikasi menu bar berbasis Swift dan AppKit, tanpa layanan latar terpisah, runtime tambahan, atau server eksternal. Ukur CPU, memori, dan ukuran rilis per Mac. |
 | Hanya untuk Mac | Usulan awal macOS 13 atau lebih baru, Apple silicon dan Intel dalam satu aplikasi Universal. |
 | Kedua Mac ada di jaringan yang sama | Temukan pasangan otomatis melalui Bonjour lewat Wi-Fi atau Ethernet. Tidak perlu IP manual, internet, atau akun. |
 | Perpindahan terasa langsung | Kirim posisi, tombol, dan scroll. Gambar layar tetap lokal. Bandingkan dengan mouse yang dihubungkan langsung ke Mac tujuan. |
@@ -65,7 +65,6 @@ stateDiagram-v2
 
 **Siap** berarti koneksi sudah aktif dan kursor masih di A. Saat kembali dari B ke A, pengguna bisa berpindah lagi tanpa mencocokkan kode selama sesi yang sama.
 
-
 ## Desain teknis yang diusulkan
 
 **Aplikasi.** Swift, AppKit, dan sebuah `NSStatusItem`. Menu menampilkan Mac yang aktif, aksi **Putuskan**, dan **Keluar**. Jendela kecil menampilkan satu keputusan per tahap. Gunakan bahasa Indonesia, kontrol dan tipografi sistem, serta tampilan terang atau gelap yang mengikuti macOS. Tampilkan peran dan status dengan teks agar tetap jelas tanpa membedakan warna. Hindari animasi berulang dan pembaruan antarmuka untuk setiap gerakan mouse.
@@ -76,13 +75,13 @@ stateDiagram-v2
 
 **Sesi.** Gunakan satu koneksi TCP melalui Network.framework dengan `noDelay` untuk mempertahankan urutan klik tanpa menunggu penggabungan paket kecil. Uji dampak pengiriman ulang saat Wi-Fi buruk sebelum mempertimbangkan transport kedua. Jangan melakukan operasi jaringan yang memblokir di dalam callback mouse.
 
-**Persetujuan dan privasi.** Prototipe akan memakai [CryptoKit](https://developer.apple.com/documentation/cryptokit/sharedsecret) dengan pasangan kunci X25519 baru per sesi. Kedua pihak lebih dulu bertukar komitmen SHA-256 yang mengikat versi, peran, dan kunci publik, kemudian membuka dan memverifikasinya. Gunakan HKDF-SHA256 dengan konteks sesi untuk memisahkan kunci per arah dan kode pembanding. Bandingkan enam angka yang diturunkan secara lokal pada masing-masing perangkat. Jangan menjadikannya kunci enkripsi atau mengirimkannya sebagai persetujuan.
+**Persetujuan dan privasi.** Prototipe akan memakai [CryptoKit](https://developer.apple.com/documentation/cryptokit/sharedsecret) dengan pasangan kunci X25519 baru per sesi. Kedua pihak lebih dulu bertukar komitmen SHA-256 yang mengikat versi, peran, dan kunci publik, kemudian membuka dan memverifikasinya. Gunakan HKDF-SHA256 dengan konteks sesi untuk memisahkan kunci per arah dan kode pembanding. Bandingkan enam angka yang diturunkan secara lokal pada masing-masing perangkat. Jangan memakai kode sebagai kunci enkripsi atau mengirimkannya sebagai persetujuan.
 
 Enkripsi dan autentikasi setiap pesan setelah pertukaran kunci, termasuk persetujuan, dengan AES-GCM. Tiap arah memakai penghitung urutannya sendiri sebagai nonce unik per kunci. Tolak versi yang tak dikenali, pesan rusak, pengulangan pesan, dan input sebelum kedua pihak setuju. Batasi sesi ke satu pasangan dan hapus kunci dari status aplikasi saat berhenti. Jangan simpan riwayat input, kode, atau kunci ke berkas log. Tinjau protokol sebelum mengaktifkan kendali nyata. Keberadaan enkripsi saja tidak membuktikan keamanan pemasangan.
 
 **Peristiwa mouse.** Tangkap hanya kejadian mouse dengan [filter CGEvent](https://developer.apple.com/documentation/coregraphics/cgeventtapoptions/defaulttap) di A. Di B, terapkan kejadian tersebut dengan [CGEvent.post](https://developer.apple.com/documentation/coregraphics/cgevent/post%28tap%3A%29). Pengirim menghitung koordinat absolut di layar B dalam satuan point. Saat B aktif, sembunyikan kursor A dan pastikan A tidak ikut menerima klik. Tampilkan kembali saat A mengambil alih, termasuk jika macOS menonaktifkan filter.
 
-**Aliran data.** Untuk prototipe, gunakan rekaman 32 byte di atas TCP, di luar header jaringan. Empat bilangan 32 bit dalam urutan byte jaringan membawa jenis pesan dan tiga nilai. Tag autentikasi berukuran 16 byte. Penerima mengumpulkan potongan data hingga satu rekaman lengkap dan memproses beberapa rekaman yang datang bersamaan.
+**Aliran data.** Untuk prototipe, gunakan rekaman terenkripsi 32 byte di atas TCP, di luar header jaringan. Empat bilangan 32 bit dalam urutan byte jaringan membawa jenis pesan dan tiga nilai. Tag autentikasi berukuran 16 byte. Penerima mengumpulkan potongan data hingga satu rekaman lengkap dan memproses beberapa rekaman yang datang bersamaan.
 
 | Pesan | Data | Aturan |
 | --- | --- | --- |
@@ -107,7 +106,7 @@ Semua nilai berikut adalah **target awal per Mac**. Ukur pada build Release deng
 | P5 | Ketepatan | Selama 100 kali perpindahan bolak-balik dan 1.000 pasang tekan/lepas, tidak ada klik hilang, rangkap, salah tujuan, atau tombol tertahan. |
 | P6 | Pemulihan | Ulangi pemutusan saat drag 10 kali. Kedua Mac pulih tanpa bantuan dalam ≤ 2,5 detik pada setiap percobaan. |
 
-**Mengukur P4.** Rekam mouse dan layar B sekaligus dengan kamera eksternal minimal 240 fps. Ukur dari awal gerakan fisik sampai kursor pertama kali berubah di B. Bandingkan minimal 100 gerakan langsung di B dengan 100 gerakan melalui A untuk tiap jaringan, memakai mouse, laju laporan, dan layar B yang sama. Hitung p50, p95, dan nilai terburuk tiap kelompok. Gunakan p95 melalui A dikurangi p95 lokal untuk menilai P4. Ukur jeda perpindahan tepi secara terpisah agar tidak tercampur dengan gerakan biasa.
+**Mengukur P4.** Persentil ke-95 (p95) berarti 95% sampel memiliki jeda sebesar nilai itu atau lebih kecil. Rekam mouse dan layar B sekaligus dengan kamera eksternal minimal 240 fps. Ukur dari awal gerakan fisik sampai kursor pertama kali berubah di B. Bandingkan minimal 100 gerakan langsung di B dengan 100 gerakan melalui A untuk tiap jaringan, memakai mouse, laju laporan, dan layar B yang sama. Hitung p50, p95, dan nilai terburuk tiap kelompok. Gunakan p95 melalui A dikurangi p95 lokal untuk menilai P4. Ukur jeda perpindahan tepi secara terpisah agar tidak tercampur dengan gerakan biasa.
 
 RTT adalah waktu pulang-pergi jaringan. Angka ini membantu diagnosis, tetapi tidak mencakup waktu input dan penyegaran layar. Pada Wi-Fi padat, laporkan hasil apa adanya dan periksa apakah klik lama masih dijalankan setelah sesi berakhir. Uji satu Mac atau simulasi saja belum cukup untuk menyatakan P4–P6 terpenuhi.
 

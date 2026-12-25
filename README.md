@@ -7,6 +7,7 @@ Satu mouse untuk dua Mac di jaringan lokal yang sama. MouseLane dirancang agar k
 ## Dokumen
 
 - [Spesifikasi produk dan teknis](docs/superpowers/specs/2026-12-25-mouselane-macos.md) mencakup cara kerja, privasi, skenario kegagalan, serta target performa.
+- [Rencana implementasi](docs/superpowers/plans/2026-12-25-mouselane-macos.md) membagi pekerjaan menjadi delapan tahap, dari simulasi kursor hingga pengujian pada dua Mac.
 
 ## Cara pakai yang direncanakan
 
