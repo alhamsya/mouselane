@@ -1,6 +1,6 @@
 # Memasang MouseLane di dua Mac
 
-[Unduh MouseLane 0.4.8](https://github.com/alhamsya/mouselane/releases/download/v0.4.8/MouseLane-v0.4.8-universal.dmg) · [Semua rilis](https://github.com/alhamsya/mouselane/releases)
+[Unduh MouseLane 0.4.9](https://github.com/alhamsya/mouselane/releases/download/v0.4.9/MouseLane-v0.4.9-universal.dmg) · [Semua rilis](https://github.com/alhamsya/mouselane/releases)
 
 Gunakan dua Mac dengan macOS 13 atau lebih baru, terhubung melalui Wi-Fi atau Ethernet di jaringan lokal yang sama. Pasang DMG Universal yang sama di kedua Mac. Paket ini mendukung Apple silicon (`arm64`) dan Intel (`x86_64`). Antarmuka MouseLane berbahasa Inggris. Nama pengaturan dan dialog sistem mengikuti bahasa macOS. Pengujian otomatis dilakukan di Apple silicon. Performa jaringan, izin pada tiap versi macOS, serta kendali fisik pada dua Mac masih perlu diuji.
 
@@ -8,11 +8,11 @@ Gunakan dua Mac dengan macOS 13 atau lebih baru, terhubung melalui Wi-Fi atau Et
 
 Paket ini memakai tanda tangan lokal ad hoc. Identitas pengembang belum diverifikasi melalui Developer ID dan paket belum dinotarisasi Apple. Karena aplikasi dapat meneruskan ketikan serta mengendalikan Mac lain, gunakan hanya jika kamu mempercayai sumber dan perangkat pasangannya.
 
-1. Unduh [DMG](https://github.com/alhamsya/mouselane/releases/download/v0.4.8/MouseLane-v0.4.8-universal.dmg) dan [berkas SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.8/MouseLane-v0.4.8-universal.dmg.sha256) dari akun **alhamsya** di GitHub. Simpan di folder Unduhan dengan nama asli.
+1. Unduh [DMG](https://github.com/alhamsya/mouselane/releases/download/v0.4.9/MouseLane-v0.4.9-universal.dmg) dan [berkas SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.9/MouseLane-v0.4.9-universal.dmg.sha256) dari akun **alhamsya** di GitHub. Simpan di folder Unduhan dengan nama asli.
 2. Untuk memeriksa kesesuaian berkas, buka Terminal dan jalankan perintah berikut.
 
    ```sh
-   cd ~/Downloads && shasum -a 256 -c MouseLane-v0.4.8-universal.dmg.sha256
+   cd ~/Downloads && shasum -a 256 -c MouseLane-v0.4.9-universal.dmg.sha256
    ```
 
 3. Hasil yang sesuai berakhir dengan **OK**. Jika pemeriksaan gagal, hentikan pemasangan. Nilai SHA-256 memeriksa kecocokan berkas dengan rilis, tanpa menjamin keamanan aplikasi.
@@ -20,7 +20,7 @@ Paket ini memakai tanda tangan lokal ad hoc. Identitas pengembang belum diverifi
 ## Memasang dan membuka
 
 1. Jika kamu memperbarui MouseLane, pilih **Disconnect** lalu **Quit MouseLane**. Pilihan posisi Mac B yang tersimpan tetap berlaku. Unduh DMG di kedua Mac atau salin berkas yang sudah diperiksa melalui AirDrop atau USB.
-2. Di masing-masing Mac, buka **MouseLane-v0.4.8-universal.dmg** lalu seret **MouseLane** ke **Applications**. Keluarkan disk penginstal dan buka salinan dari **Applications**.
+2. Di masing-masing Mac, buka **MouseLane-v0.4.9-universal.dmg** lalu seret **MouseLane** ke **Applications**. Keluarkan disk penginstal dan buka salinan dari **Applications**.
 3. Jika macOS tidak dapat memverifikasi pengembang, baca [panduan keamanan Apple](https://support.apple.com/id-id/102445). Hanya jika kamu yakin dengan sumbernya dan memahami risikonya, gunakan **System Settings → Privacy & Security → Open Anyway** untuk MouseLane bila tersedia. Jangan menonaktifkan Gatekeeper. Jika macOS menyatakan aplikasi rusak atau berbahaya, hentikan pemasangan.
 4. Siapkan trackpad atau mouse lokal di kedua Mac dan mulai dengan dokumen kosong. Tekan **Control–Option–G** untuk langsung memutus sesi.
 
@@ -31,6 +31,16 @@ Paket ini memakai tanda tangan lokal ad hoc. Identitas pengembang belum diverifi
 3. Di Mac A, atur **Mac B Position** dengan menyeret gambar B atau memilih **Left**, **Right**, **Above**, atau **Below**. Pilih nama B. Jika belum muncul, cek koneksi, izin jaringan, dan apakah Wi-Fi tamu mengisolasi perangkat. Pilih **Try Again**.
 4. Periksa nama pasangan lalu cocokkan sendiri kode enam angka di kedua layar. Kedua Mac bertukar nama tampilan secara terenkripsi untuk konfirmasi. Nama yang sama belum membuktikan identitas pasangan. Hanya pilih **Codes Match** jika kedua kode sama dan kamu setuju berbagi mouse serta keyboard. Pilih **Decline** jika ragu.
 5. Setelah terhubung, buka dokumen uji di kedua Mac. Gerakkan kursor A melewati bagian tengah tepi yang dipilih. Keyboard mengikuti kursor. Pastikan dokumen di B sedang aktif sebelum mengetik. Lewati tepi yang berhadapan untuk kembali. Penempatan jendela dan clipboard tetap terpisah.
+
+## Jika Mac A punya beberapa monitor
+
+MouseLane membaca posisi layar dari macOS. Di **Mac B Position**, layar utama Mac A bertanda **A1** dan layar tambahan bertanda **A2**, **A3**, dan seterusnya. Layar yang menampilkan gambar yang sama lewat pencerminan hanya dihitung sekali. **B** mewakili layar utama Mac B.
+
+- Jika dua layar A berjajar dan B ada di kanan, pilih **Right** lalu biarkan **Automatic**. Kursor melewati A1 dan A2 seperti biasa. Gerakkan kursor melewati tepi kanan A2 untuk masuk ke B. Lewati tepi kiri B untuk kembali ke A2.
+- Untuk meletakkan B di atas salah satu monitor, pilih **Above** lalu pilih monitor di menu bawah peta. Kamu juga bisa menyeret B ke tepi luar yang diinginkan. Sisi yang bersentuhan dengan monitor lokal tidak dapat dipilih.
+- Untuk mengubah posisi saat sesi berlangsung, kembalikan kursor ke Mac A dan pilih **Mac B Position…** dari menu bar. Jika monitor dicabut, dipasang, atau ditata ulang di macOS selama sesi, sambungkan kembali dan periksa peta.
+
+Saat kendali berpindah ke B, MouseLane meminta macOS menahan dan menyembunyikan kursor A. Saat kembali ke A, kursor B disembunyikan sampai ada gerakan berikutnya. Trackpad lokal B tetap dapat digunakan. Jika kedua kursor masih bergerak bersama, tekan **Control–Option–G**, pastikan kedua Mac menjalankan v0.4.9, dan catat sisi serta monitor yang digunakan. Jangan mengetik informasi sensitif saat menguji.
 
 ## Membuka pengaturan
 
