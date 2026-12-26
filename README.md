@@ -2,20 +2,20 @@
 
 **Satu mouse dan satu keyboard untuk dua Mac.** Geser kursor melewati tepi layar dan langsung ketik di Mac sebelah. Masing-masing Mac menjalankan aplikasinya sendiri tanpa streaming layar.
 
-## [Unduh MouseLane 0.4.8 Beta 1 untuk macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.8-beta.1/MouseLane-v0.4.8-beta.1-universal.dmg)
+## [Unduh MouseLane 0.4.8 untuk macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.8/MouseLane-v0.4.8-universal.dmg)
 
-macOS 13 atau lebih baru · Apple silicon dan Intel · Satu DMG untuk kedua Mac
+macOS 13 atau lebih baru · DMG Universal untuk Apple silicon dan Intel · Antarmuka berbahasa Inggris
 
-[Panduan instalasi](docs/installation.md) · [Catatan rilis](https://github.com/alhamsya/mouselane/releases/tag/v0.4.8-beta.1) · [Checksum SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.8-beta.1/MouseLane-v0.4.8-beta.1-universal.dmg.sha256)
+[Panduan instalasi](docs/installation.md) · [Catatan rilis](https://github.com/alhamsya/mouselane/releases/tag/v0.4.8) · [Checksum SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.8/MouseLane-v0.4.8-universal.dmg.sha256)
 
 > [!IMPORTANT]
-> Beta publik ini memakai tanda tangan lokal dan belum dinotarisasi Apple. macOS dapat memblokir pembukaan pertama. Baca [panduan keamanan dan verifikasi](docs/installation.md#verifikasi-unduhan) sebelum memberi izin kendali. Pengujian pada dua Mac fisik belum selesai.
+> MouseLane 0.4.8 memakai tanda tangan lokal dan belum dinotarisasi Apple. macOS dapat memblokir pembukaan pertama. Baca [panduan keamanan dan verifikasi](docs/installation.md#verifikasi-unduhan) sebelum memberi izin kendali. Pengujian pada dua Mac fisik belum selesai.
 
 ## Mulai menggunakan MouseLane
 
 1. Hubungkan kedua Mac ke jaringan lokal yang sama. Buka DMG di masing-masing Mac, lalu seret **MouseLane** ke **Applications**.
-2. Di Mac B, pilih **Terima mouse dan keyboard**. Di Mac A yang terhubung ke mouse dan keyboard, pilih **Bagikan mouse dan keyboard**.
-3. Di Mac A, pilih letak Mac B di kiri, kanan, atas, atau bawah. Pilih nama Mac B, cocokkan kode enam angka di kedua layar, lalu setujui di kedua Mac.
+2. Di Mac B, pilih **Receive Mouse and Keyboard**. Di Mac A yang terhubung ke mouse dan keyboard, pilih **Share Mouse and Keyboard**.
+3. Di Mac A, pilih **Left**, **Right**, **Above**, atau **Below** di bagian **Mac B Position**. Pilih nama Mac B, cocokkan kode enam angka di kedua layar, lalu pilih **Codes Match** di kedua Mac jika kodenya sama.
 4. Geser kursor melewati bagian tengah tepi layar yang dipilih. Keyboard mengikuti kursor. Geser kembali untuk melanjutkan pekerjaan di Mac A.
 
 **Tekan Control–Option–G untuk langsung memutus sesi.** Jika kursor tertahan di tepi, lepaskan tombol mouse dan keyboard terlebih dahulu.
@@ -24,7 +24,7 @@ macOS 13 atau lebih baru · Apple silicon dan Intel · Satu DMG untuk kedua Mac
 
 ## Pengaturan dan privasi
 
-Klik ikon Dock untuk membuka pengaturan. Ikon menu bar menampilkan status koneksi dan pilihan **Buka saat masuk**. Saat login, aplikasi tetap menunggu persetujuan baru dari kedua Mac.
+Klik ikon Dock untuk membuka pengaturan. Ikon menu bar menampilkan status koneksi dan pilihan **Launch at Login**. Saat login, aplikasi tetap menunggu persetujuan baru dari kedua Mac.
 
 MouseLane mengenkripsi input selama sesi dan tidak menyimpan riwayat ketikan. Clipboard dan jendela tetap terpisah. Hanya sambungkan Mac yang kamu percaya. Jika memakai Tailscale, kedua Mac tetap membutuhkan akses ke jaringan lokal yang sama.
 
