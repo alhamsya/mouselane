@@ -2,14 +2,14 @@
 
 **Satu mouse dan satu keyboard untuk dua Mac.** Geser kursor melewati tepi layar dan langsung ketik di Mac sebelah. Masing-masing Mac menjalankan aplikasinya sendiri tanpa streaming layar.
 
-## [Unduh MouseLane 0.4.9 untuk macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.9/MouseLane-v0.4.9-universal.dmg)
+## [Unduh MouseLane 0.4.10 untuk macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.10/MouseLane-v0.4.10-universal.dmg)
 
 macOS 13 atau lebih baru · DMG Universal untuk Apple silicon dan Intel · Antarmuka berbahasa Inggris
 
-[Panduan instalasi](docs/installation.md) · [Catatan rilis](https://github.com/alhamsya/mouselane/releases/tag/v0.4.9) · [Checksum SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.9/MouseLane-v0.4.9-universal.dmg.sha256)
+[Panduan instalasi](docs/installation.md) · [Catatan rilis](https://github.com/alhamsya/mouselane/releases/tag/v0.4.10) · [Checksum SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.10/MouseLane-v0.4.10-universal.dmg.sha256)
 
 > [!IMPORTANT]
-> MouseLane 0.4.9 memakai tanda tangan lokal dan belum dinotarisasi Apple. macOS dapat memblokir pembukaan pertama. Baca [panduan keamanan dan verifikasi](docs/installation.md#verifikasi-unduhan) sebelum memberi izin kendali. Pengujian pada dua Mac fisik belum selesai.
+> MouseLane 0.4.10 memakai tanda tangan lokal dan belum dinotarisasi Apple. macOS dapat memblokir pembukaan pertama. Baca [panduan keamanan dan verifikasi](docs/installation.md#verifikasi-unduhan) sebelum memberi izin kendali. Pengujian pada dua Mac fisik belum selesai.
 
 ## Mulai menggunakan MouseLane
 
@@ -24,7 +24,9 @@ macOS 13 atau lebih baru · DMG Universal untuk Apple silicon dan Intel · Antar
 
 ## Beberapa monitor di Mac A
 
-Jika dua layar Mac A berjajar dan Mac B ada di kanan, pilih **Right** dan **Automatic**. Kursor berpindah dari A1 ke A2 lalu ke B. Untuk mengubah posisi, seret B ke tepi luar layar lain atau pilih monitor di menu bawah peta. [Lihat panduan beberapa monitor](docs/installation.md#jika-mac-a-punya-beberapa-monitor).
+Untuk susunan **Mac A → Monitor 1 → Monitor 2 → Mac B**, pilih **Right** dan **Automatic · Monitor 2**. Kursor tetap bergerak normal di ketiga layar Mac A. Saat melewati tepi kanan Monitor 2, kursor dan keyboard berpindah ke Mac B.
+
+Seret kotak hijau **Mac B** ke tepi luar layar mana pun untuk mengubah posisinya. [Lihat cara mengatur beberapa monitor](docs/installation.md#jika-mac-a-punya-beberapa-monitor).
 
 ## Pengaturan dan privasi
 
