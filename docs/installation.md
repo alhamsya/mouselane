@@ -1,18 +1,18 @@
 # Memasang MouseLane di dua Mac
 
-[Unduh MouseLane 0.4.10](https://github.com/alhamsya/mouselane/releases/download/v0.4.10/MouseLane-v0.4.10-universal.dmg) · [Semua rilis](https://github.com/alhamsya/mouselane/releases)
+[Unduh MouseLane 0.4.12](https://github.com/alhamsya/mouselane/releases/download/v0.4.12/MouseLane-v0.4.12-universal.dmg) · [Semua rilis](https://github.com/alhamsya/mouselane/releases)
 
-Gunakan dua Mac dengan macOS 13 atau lebih baru, terhubung melalui Wi-Fi atau Ethernet di jaringan lokal yang sama. Pasang DMG Universal yang sama di kedua Mac. Paket ini mendukung Apple silicon (`arm64`) dan Intel (`x86_64`). Antarmuka MouseLane berbahasa Inggris. Nama pengaturan dan dialog sistem mengikuti bahasa macOS. Pengujian otomatis dilakukan di Apple silicon. Performa jaringan, izin pada tiap versi macOS, serta kendali fisik pada dua Mac masih perlu diuji.
+Gunakan dua Mac dengan macOS 13 atau lebih baru, terhubung melalui Wi-Fi atau Ethernet di jaringan lokal yang sama. Pasang DMG Universal yang sama di kedua Mac. Paket ini mendukung Apple silicon (`arm64`) dan Intel (`x86_64`). Antarmuka MouseLane berbahasa Inggris. Nama pengaturan dan dialog sistem mengikuti bahasa macOS. Pengujian otomatis mencakup versi Apple silicon dan versi Intel melalui Rosetta di Mac dengan Apple silicon. Performa jaringan, izin pada tiap versi macOS, serta kendali fisik pada dua Mac masih perlu diuji.
 
 ## Verifikasi unduhan
 
 Paket ini memakai tanda tangan lokal ad hoc. Identitas pengembang belum diverifikasi melalui Developer ID dan paket belum dinotarisasi Apple. Karena aplikasi dapat meneruskan ketikan serta mengendalikan Mac lain, gunakan hanya jika kamu mempercayai sumber dan perangkat pasangannya.
 
-1. Unduh [DMG](https://github.com/alhamsya/mouselane/releases/download/v0.4.10/MouseLane-v0.4.10-universal.dmg) dan [berkas SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.10/MouseLane-v0.4.10-universal.dmg.sha256) dari akun **alhamsya** di GitHub. Simpan di folder Unduhan dengan nama asli.
+1. Unduh [DMG](https://github.com/alhamsya/mouselane/releases/download/v0.4.12/MouseLane-v0.4.12-universal.dmg) dan [berkas SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.12/MouseLane-v0.4.12-universal.dmg.sha256) dari akun **alhamsya** di GitHub. Simpan di folder Unduhan dengan nama asli.
 2. Untuk memeriksa kesesuaian berkas, buka Terminal dan jalankan perintah berikut.
 
    ```sh
-   cd ~/Downloads && shasum -a 256 -c MouseLane-v0.4.10-universal.dmg.sha256
+   cd ~/Downloads && shasum -a 256 -c MouseLane-v0.4.12-universal.dmg.sha256
    ```
 
 3. Hasil yang sesuai berakhir dengan **OK**. Jika pemeriksaan gagal, hentikan pemasangan. Nilai SHA-256 memeriksa kecocokan berkas dengan rilis, tanpa menjamin keamanan aplikasi.
@@ -20,17 +20,25 @@ Paket ini memakai tanda tangan lokal ad hoc. Identitas pengembang belum diverifi
 ## Memasang dan membuka
 
 1. Jika kamu memperbarui MouseLane, pilih **Disconnect** lalu **Quit MouseLane**. Pilihan posisi Mac B yang tersimpan tetap berlaku. Unduh DMG di kedua Mac atau salin berkas yang sudah diperiksa melalui AirDrop atau USB.
-2. Di masing-masing Mac, buka **MouseLane-v0.4.10-universal.dmg** lalu seret **MouseLane** ke **Applications**. Keluarkan disk penginstal dan buka salinan dari **Applications**.
+2. Di masing-masing Mac, buka **MouseLane-v0.4.12-universal.dmg** lalu seret **MouseLane** ke **Applications**. Keluarkan disk penginstal dan buka salinan dari **Applications**. Pastikan judul jendelanya **MouseLane 0.4.12 (Build 19)** di kedua Mac. Kamu juga bisa memilih **About MouseLane** dari menu aplikasi atau ikon menu bar.
 3. Jika macOS tidak dapat memverifikasi pengembang, baca [panduan keamanan Apple](https://support.apple.com/id-id/102445). Hanya jika kamu yakin dengan sumbernya dan memahami risikonya, gunakan **System Settings → Privacy & Security → Open Anyway** untuk MouseLane bila tersedia. Jangan menonaktifkan Gatekeeper. Jika macOS menyatakan aplikasi rusak atau berbahaya, hentikan pemasangan.
 4. Siapkan trackpad atau mouse lokal di kedua Mac dan mulai dengan dokumen kosong. Tekan **Control–Option–G** untuk langsung memutus sesi.
 
 ## Menyambungkan
 
 1. Pilih **Receive Mouse and Keyboard** di Mac B. Pilih **Share Mouse and Keyboard** di Mac A yang terhubung ke mouse dan keyboard.
-2. Izinkan **Accessibility** agar MouseLane bisa mengatur kendali. Di A, izinkan **Input Monitoring** jika diminta. Kembali dan pilih **Check Again**. Izinkan **Local Network** untuk mencari pasangan. MouseLane tidak memerlukan izin merekam layar. Lihat [panduan Apple tentang pengawasan input](https://support.apple.com/id-id/guide/mac-help/mchl4cedafb6/mac).
+2. Izinkan **Accessibility** agar MouseLane bisa mengatur kendali. Di A, izinkan **Input Monitoring** jika diminta. Kembali ke MouseLane untuk memeriksa ulang izin secara otomatis. Pilih **Check Again** jika layar izin masih terbuka. Jika izin sudah aktif, [periksa salinan aplikasi](#jika-izin-sudah-aktif). Izinkan **Local Network** untuk mencari pasangan. MouseLane tidak memerlukan izin merekam layar. Lihat [panduan Apple tentang pengawasan input](https://support.apple.com/id-id/guide/mac-help/mchl4cedafb6/mac).
 3. Di Mac A, atur **Mac B Position** dengan menyeret gambar B atau memilih **Left**, **Right**, **Above**, atau **Below**. Pilih nama B. Jika belum muncul, cek koneksi, izin jaringan, dan apakah Wi-Fi tamu mengisolasi perangkat. Pilih **Try Again**.
 4. Periksa nama pasangan lalu cocokkan sendiri kode enam angka di kedua layar. Kedua Mac bertukar nama tampilan secara terenkripsi untuk konfirmasi. Nama yang sama belum membuktikan identitas pasangan. Hanya pilih **Codes Match** jika kedua kode sama dan kamu setuju berbagi mouse serta keyboard. Pilih **Decline** jika ragu.
 5. Setelah terhubung, buka dokumen uji di kedua Mac. Gerakkan kursor A melewati bagian tengah tepi yang dipilih. Keyboard mengikuti kursor. Pastikan dokumen di B sedang aktif sebelum mengetik. Lewati tepi yang berhadapan untuk kembali. Penempatan jendela dan clipboard tetap terpisah.
+
+## Jika izin sudah aktif
+
+Jika sakelar **Accessibility** atau **Input Monitoring** sudah aktif tetapi MouseLane masih meminta izin yang sama, periksa aplikasi yang sedang berjalan di Mac tersebut.
+
+1. Jika layar izin menampilkan **Show This Copy in Finder**, klik tombol itu untuk melihat lokasi aplikasi. Pilih **Quit MouseLane**. Pastikan versi 0.4.12 ada di **Applications**, keluarkan disk penginstal, lalu buka aplikasi dari **Applications**.
+2. Pilih peran Mac itu lagi dan kembali ke MouseLane setelah memeriksa izin. Jika masih tertahan, klik **Check Again**.
+3. Jika MouseLane masih meminta izin yang sama, tutup aplikasi. Di **System Settings → Privacy & Security**, buka bagian izin yang diminta. Jika tersedia, gunakan tombol **−** untuk menghapus entri MouseLane lama dan **+** untuk menambahkan kembali MouseLane yang sudah kamu verifikasi dari **Applications**. Aktifkan izin itu sendiri, lalu buka kembali MouseLane.
 
 ## Jika Mac A punya beberapa monitor
 
@@ -43,7 +51,7 @@ MouseLane membaca susunan layar dari macOS. Di **Mac B Position**, **Mac A** men
 - Jika tiga layar lokal berjajar, ada delapan posisi untuk B. Pilih sisi paling kiri atau kanan, atau sisi atas atau bawah salah satu layar. Jika kamu melepas B di batas antara dua layar lokal, B kembali ke posisi semula.
 - Untuk mengubah posisi saat sesi berlangsung, kembalikan kursor ke Mac A dan pilih **Mac B Position…** dari menu bar. Jika monitor dicabut, dipasang, atau ditata ulang di macOS selama sesi, sambungkan kembali dan periksa peta.
 
-Saat kendali berpindah ke B, MouseLane meminta macOS menahan dan menyembunyikan kursor A. Saat kembali ke A, kursor B disembunyikan sampai ada gerakan berikutnya. Trackpad lokal B tetap dapat digunakan. Jika kedua kursor masih bergerak bersama, tekan **Control–Option–G**, pastikan kedua Mac menjalankan v0.4.10, dan catat sisi serta monitor yang digunakan. Jangan mengetik informasi sensitif saat menguji.
+Saat kendali berpindah ke B, MouseLane meminta macOS menahan dan menyembunyikan kursor A. Saat kembali ke A, kursor B disembunyikan sampai ada gerakan berikutnya. Trackpad lokal B tetap dapat digunakan. Jika kedua kursor masih bergerak bersama, tekan **Control–Option–G**, pastikan kedua Mac menjalankan v0.4.12, dan catat sisi serta monitor yang digunakan. Jangan mengetik informasi sensitif saat menguji.
 
 ## Membuka pengaturan
 
@@ -78,7 +86,7 @@ Saat koneksi gagal, aplikasi menghentikan sesi. Jika koneksi terdiam tanpa melap
 - Perpindahan ditahan selama ada tombol yang masih ditekan. Lepaskan tombol lalu gerakkan kursor melewati tepi. Sudut layar dan sisi yang dipakai monitor lokal tidak digunakan.
 - Jika tata letak keyboard berbeda, karakter mengikuti pengaturan Mac tujuan. Input yang dilindungi macOS, layar login, tombol media, dan Touch ID berada di luar cakupan uji.
 - Tekan **Control–Option–G** pada salah satu Mac atau pilih **Disconnect** di menu bar untuk mengakhiri sesi. Gunakan trackpad lokal bila perlu. Jika izin berubah, salah satu Mac tidur, atau koneksi hilang, sambungkan kembali setelah keduanya siap. Tidak ada persetujuan otomatis.
-- Jika pintasan darurat tidak dapat didaftarkan, periksa konflik pintasan di Pengaturan Sistem sebelum mencoba lagi. Bila izin sudah diberikan tetapi belum terdeteksi, keluar dari MouseLane dan buka kembali salinan yang sama dari Applications.
+- Jika pintasan darurat tidak dapat didaftarkan, periksa konflik pintasan di Pengaturan Sistem sebelum mencoba lagi. Jika izin sudah diberikan tetapi belum terdeteksi, [periksa salinan aplikasi](#jika-izin-sudah-aktif).
 
 ## Menghapus aplikasi
 

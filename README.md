@@ -2,14 +2,18 @@
 
 **Satu mouse dan satu keyboard untuk dua Mac.** Geser kursor melewati tepi layar dan langsung ketik di Mac sebelah. Masing-masing Mac menjalankan aplikasinya sendiri tanpa streaming layar.
 
-## [Unduh MouseLane 0.4.10 untuk macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.10/MouseLane-v0.4.10-universal.dmg)
+## [Unduh MouseLane 0.4.12 untuk macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.12/MouseLane-v0.4.12-universal.dmg)
 
 macOS 13 atau lebih baru · DMG Universal untuk Apple silicon dan Intel · Antarmuka berbahasa Inggris
 
-[Panduan instalasi](docs/installation.md) · [Catatan rilis](https://github.com/alhamsya/mouselane/releases/tag/v0.4.10) · [Checksum SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.10/MouseLane-v0.4.10-universal.dmg.sha256)
+[Panduan instalasi](docs/installation.md) · [Catatan rilis](https://github.com/alhamsya/mouselane/releases/tag/v0.4.12) · [Checksum SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.12/MouseLane-v0.4.12-universal.dmg.sha256)
 
 > [!IMPORTANT]
-> MouseLane 0.4.10 memakai tanda tangan lokal dan belum dinotarisasi Apple. macOS dapat memblokir pembukaan pertama. Baca [panduan keamanan dan verifikasi](docs/installation.md#verifikasi-unduhan) sebelum memberi izin kendali. Pengujian pada dua Mac fisik belum selesai.
+> MouseLane 0.4.12 memakai tanda tangan lokal dan belum dinotarisasi Apple. macOS dapat memblokir pembukaan pertama. Baca [panduan keamanan dan verifikasi](docs/installation.md#verifikasi-unduhan) sebelum memberi izin kendali. Pengujian pada dua Mac fisik belum selesai.
+
+## Yang baru di 0.4.12
+
+Judul jendela kini menampilkan **MouseLane 0.4.12 (Build 19)**. Kamu juga bisa memilih **About MouseLane** dari menu aplikasi atau ikon menu bar. Saat kamu kembali dari Pengaturan Sistem, MouseLane memeriksa ulang izin yang diminta. Jika izin sudah aktif tetapi aplikasi masih memintanya, [periksa salinan yang sedang berjalan](docs/installation.md#jika-izin-sudah-aktif).
 
 ## Mulai menggunakan MouseLane
 
