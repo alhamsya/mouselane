@@ -1,167 +1,179 @@
-# MouseLane untuk macOS
+# MouseLane for macOS
 
-**Draf spesifikasi v0.3 · 26 Desember 2026 · Belum diimplementasikan**
+**Draft specification v0.3 · December 26, 2026 · Original proposal, before implementation**
 
-Satu mouse dan satu keyboard mengendalikan dua Mac. Ketika kursor melewati tepi layar, keyboard langsung mengikuti kursor. Masing-masing Mac tetap menjalankan aplikasi dan menggambar layarnya sendiri.
+For the current app, see the [installation guide](../../installation.md).
 
-## Keputusan yang perlu ditinjau
+One mouse and keyboard control two Macs. When the pointer crosses a screen edge, the keyboard follows immediately. Each Mac runs its own apps and draws its own screen.
 
-| Kebutuhan pengguna | Usulan untuk versi pertama |
+## Decisions for review
+
+| User need | First version proposal |
 | --- | --- |
-| Satu aplikasi, mudah dipasang | Satu `MouseLane.app` dari satu DMG. Salin ke Applications di masing-masing Mac. Pengguna memilih peran saat membuka aplikasi. |
-| Sangat ringan | Aplikasi menu bar berbasis Swift dan AppKit, tanpa layanan latar terpisah, runtime tambahan, atau server eksternal. Ukur CPU, memori, dan ukuran rilis per Mac. |
-| Hanya untuk Mac | Usulan awal macOS 13 atau lebih baru, Apple silicon dan Intel dalam satu aplikasi Universal. |
-| Kedua Mac ada di jaringan yang sama | Temukan pasangan otomatis melalui Bonjour lewat Wi-Fi atau Ethernet. Tidak perlu IP manual, internet, atau akun. |
-| Posisi seperti pengaturan Displays | Letakkan B di kiri, kanan, atas, atau bawah A. Kursor melintasi tepi yang berhadapan secara otomatis dan dapat langsung kembali. |
-| Keyboard mengikuti kursor | Pindahkan tujuan mouse dan keyboard bersamaan. Ketikan dan pintasan langsung berlaku di aplikasi aktif pada Mac tujuan. |
-| Latensi serendah mungkin | Teruskan input tanpa waktu tunggu tambahan. Ukur gerak, klik, dan ketikan secara terpisah terhadap perangkat yang dipasang langsung di Mac tujuan. |
+| One app, easy to install | Ship one `MouseLane.app` in a single DMG. Copy it to Applications on each Mac. Choose a role when opening the app. |
+| Very low resource use | Build a Swift and AppKit menu bar app with no separate background service, extra runtime, or external server. Measure CPU, memory, and release size per Mac. |
+| Mac only | Initially target macOS 13 or later, with one universal app for Apple silicon and Intel. |
+| Both Macs on the same network | Find the other Mac automatically through Bonjour over Wi-Fi or Ethernet. Require no manual IP address, internet access, or account. |
+| Placement like Displays settings | Put B to the left, right, above, or below A. The pointer crosses the facing edges automatically and can return immediately. |
+| Keyboard follows pointer | Switch both devices together. Send keystrokes and shortcuts straight to the active app on the destination Mac. |
+| Lowest practical latency | Forward input without extra waits. Measure motion, clicks, and typing separately against devices connected directly to the destination Mac. |
 
-Empat posisi dan perpindahan otomatis kedua perangkat adalah kebutuhan versi pertama. Batas versi macOS, pilihan teknologi, dan ambang performa merupakan usulan. Belum ada hasil pengukuran. Kualitas jaringan, sistem operasi, perangkat input, dan layar ikut memengaruhi jeda.
+The first version requires all four positions and automatic switching for both devices. The macOS minimum, technology choices, and performance targets are proposals. No measurements were available at the time of this draft. The network, operating system, input devices, and displays all affect latency.
 
-## Pemakaian sehari-hari
+## Everyday use
 
-**Mac A** memiliki mouse dan keyboard yang dibagikan. Keyboard bawaan MacBook A maupun keyboard eksternal bisa digunakan. **Mac B** menerima input dari A selama kursor bersama berada di B. Peran bisa ditukar dengan mengakhiri sesi dan memilih peran lagi.
+**Mac A** shares its mouse and keyboard. Both the MacBook’s built-in keyboard and an external keyboard should work. **Mac B** receives input from A while the shared pointer is on B. To swap roles, end the session and select roles again.
 
-1. Di B, pilih **Terima mouse dan keyboard**. Di A, pilih **Bagikan mouse dan keyboard**. Aplikasi menjelaskan izin yang dibutuhkan oleh tiap peran.
-2. Di A, pilih nama B. Di pengaturan **Posisi Mac B**, letakkan B di **Kiri**, **Kanan**, **Atas**, atau **Bawah** A. Mulai dari kanan jika belum ada pilihan tersimpan.
-3. Konfirmasi di kedua layar menyebutkan nama pasangan, arah kendali, serta akses ke mouse dan keyboard. Tekan **Kode cocok** pada masing-masing Mac hanya jika enam angkanya sama dan akses tersebut diinginkan. Jika berbeda, pilih **Tolak**. Tiap sesi menggunakan kode baru.
-4. Gerakkan kursor melewati tepi yang dipilih. Jika B di atas, keluar lewat tepi atas A untuk langsung mengetik di B. Lewati tepi bawah B untuk kembali mengetik di A.
-5. Pilih **Putuskan** dari menu bar atau tekan **Control–Option–G** pada salah satu Mac untuk mengakhiri sesi. Mouse dan keyboard A kembali bisa dipakai secara lokal.
+1. Choose **Receive Mouse and Keyboard** on B and **Share Mouse and Keyboard** on A. Explain the permissions each role requires.
+2. On A, select B by name. Set **Mac B Position** to **Left**, **Right**, **Above**, or **Below**. Default to the right if there is no saved choice.
+3. On both screens, show the other Mac’s name, the direction of control, and the request for mouse and keyboard access. Choose **Codes Match** on each Mac only if the six digits match and you want to grant access. Choose **Decline** on a mismatch. Generate a fresh code for every session.
+4. Move the pointer across the chosen edge. If B is above A, cross A’s top edge to type on B. Cross B’s bottom edge to type on A again.
+5. Choose **Disconnect** in the menu bar or press **Control–Option–G** on either Mac to end the session. A’s mouse and keyboard return to local use.
 
-Jika B tidak muncul setelah 10 detik, tampilkan cara memeriksa peran B, izin jaringan lokal, dan apakah jaringan tamu mengisolasi perangkat. Tetap tampilkan **Coba lagi** dan **Batal**. Dua Mac pada nama Wi-Fi yang sama belum tentu dapat saling menjangkau.
+If B does not appear within 10 seconds, explain how to check B’s role, local network permissions, and guest network isolation. Keep **Try Again** and **Cancel** visible. Even Macs on the same Wi-Fi network may be unable to reach each other.
 
-## Posisi dan perpindahan
+## Placement and crossing
 
-![Empat posisi Mac B terhadap Mac A](../../brand/Placement.svg)
+![Four positions for Mac B relative to Mac A](../../brand/Placement.svg)
 
-Di pratinjau, A tetap di tengah. Pengguna dapat menyeret gambar B ke salah satu dari empat sisi atau memilih sisi memakai kontrol berlabel yang dapat diakses dari keyboard. Pratinjau mengikuti pilihan dan memperlihatkan tepi yang tersambung. Jendela, desktop, dan proses setiap Mac tetap terpisah.
+Keep A in the center of the preview. Let users drag B to any of the four sides or choose a side with a labeled, keyboard-accessible control. Update the preview to show the connected edges. Windows, desktops, and processes stay separate on each Mac.
 
-| Posisi B | Keluar dari A | Masuk ke B | Koordinat yang dipertahankan |
+| B’s position | Exit A | Enter B | Coordinate to preserve |
 | --- | --- | --- | --- |
-| Kiri | Kiri | Kanan | Proporsi tinggi (y) |
-| Kanan | Kanan | Kiri | Proporsi tinggi (y) |
-| Atas | Atas | Bawah | Proporsi lebar (x) |
-| Bawah | Bawah | Atas | Proporsi lebar (x) |
+| Left | Left | Right | Relative height (y) |
+| Right | Right | Left | Relative height (y) |
+| Above | Top | Bottom | Relative width (x) |
+| Below | Bottom | Top | Relative width (x) |
 
-Rute balik menggunakan aturan yang sama dengan arah berlawanan. Gunakan satuan point dan koordinat Core Graphics dengan asal di kiri atas layar utama. Saat kursor masih di A, posisi bisa diganti dari menu tanpa memasangkan ulang. Saat kursor di B, kembali dulu ke A agar perubahan sisi tidak memutus drag.
+Reverse the same mapping on the way back. Use points in Core Graphics coordinates with the origin at the top left of the main display. While the pointer is on A, allow placement changes from the menu without pairing again. If the pointer is on B, return to A before switching sides to avoid interrupting a drag.
 
-## Keyboard mengikuti kursor
+## Keyboard follows the pointer
 
-Mouse dan keyboard selalu punya satu tujuan. Menyeberang tidak mengaktifkan jendela di bawah kursor. Jika dokumen sudah aktif di B, pengguna bisa langsung mengetik dan menekan ⌘S di sana. Untuk memilih jendela lain, klik seperti biasa. Kembali ke A melanjutkan pekerjaan di aplikasi aktif A.
+The mouse and keyboard always share a destination. Crossing preserves window focus. If a document is already active on B, you can type and press ⌘S immediately. Click another window to select it as usual. Returning to A resumes work in A’s active app.
 
-| Saat pengguna melakukan ini | Perilaku yang diharapkan |
+| Action | Expected behavior |
 | --- | --- |
-| Mengetik segera setelah melintasi tepi | Tombol pertama masuk tepat sekali ke Mac tujuan, tanpa klik atau konfirmasi tambahan. |
-| Menahan Shift, Command, Option, Control, tombol biasa, atau tombol mouse saat mencapai batas | Kursor dan keyboard tetap pada Mac semula sampai semua tombol dilepas. Lanjutkan gerakan keluar untuk menyeberang. Melepas tombol saja tidak memindahkan kursor. |
-| Mengetik sambil menggerakkan mouse di B | Urutan tekan, pengulangan, lepas, dan klik dipertahankan. Shift-klik di B hanya memengaruhi B. |
-| Menyalin dan menempel dengan ⌘C dan ⌘V di B | Keduanya memakai clipboard B. Isi clipboard tidak ikut menyeberang. |
-| Menekan Control–Option–G | Mac tempat pintasan ditekan mengakhiri sesi secara lokal. Aplikasi di B tidak menjalankan pintasan itu. |
+| Type immediately after crossing | The first key reaches the destination exactly once, without an extra click or confirmation. |
+| Reach the edge while holding Shift, Command, Option, Control, a regular key, or a mouse button | Keep both devices on the original Mac until all keys and buttons are up. Continue moving outward to cross. Releasing a control alone keeps the pointer in place. |
+| Type while moving the mouse on B | Preserve the order of presses, repeats, releases, and clicks. Shift-click affects B alone. |
+| Copy and paste with ⌘C and ⌘V on B | Both commands use B’s clipboard. Clipboard contents stay on B. |
+| Press Control–Option–G | The Mac where the shortcut was pressed ends the session locally. The shortcut never reaches apps on B. |
 
-Gunakan tata letak keyboard dan sumber input yang aktif di Mac tujuan. Tombol fisik yang sama bisa menghasilkan karakter berbeda bila tata letak A dan B berbeda. Untuk versi pertama, uji huruf, angka, tanda baca, navigasi, tombol yang ditahan, serta pintasan aplikasi. Tombol media, kontrol kecerahan, Touch ID, dan pintasan khusus yang ditangani macOS tidak dijanjikan ikut berpindah.
+Use the destination Mac’s active keyboard layout and input source. A physical key may produce different characters on Macs with different layouts. Test letters, numbers, punctuation, navigation, held keys, and app shortcuts in the first version. Media keys, brightness controls, Touch ID, and special shortcuts handled by macOS fall outside the guarantee.
 
-## Batas versi pertama
+## First version scope
 
-- Satu pengirim dan satu penerima per sesi, dengan satu layar aktif per Mac sebagai konfigurasi uji utama. Jika ada beberapa layar, tepi bersama antarlayar lokal tetap milik macOS. Nonaktifkan perpindahan pada sisi yang terhalang dan jelaskan alasannya. Gunakan layar utama pada masing-masing Mac.
-- Dukung gerak, klik kiri, kanan, tengah, klik ganda, drag di dalam satu Mac, serta scroll vertikal dan horizontal. Kursor dan klik trackpad biasa mengikuti jalur yang sama jika macOS menerbitkannya sebagai peristiwa mouse.
-- Tidak ada berbagi clipboard, file, audio, rekaman layar, gestur multisentuh, atau akses lewat internet. Layar masuk, layar terkunci, dan input yang dilindungi macOS berada di luar cakupan.
-- Tidak ada koneksi otomatis setelah aplikasi dimulai ulang, layar terkunci, atau jaringan putus. Simpan hanya pilihan sisi. Setiap sesi memerlukan persetujuan baru.
+- Support one sender and one receiver per session. Use one active display per Mac as the primary test configuration. With multiple displays, leave shared local edges to macOS. Disable crossing on blocked sides and explain why. Use the main display on each Mac.
+- Support movement, left, right, and middle clicks, double-clicks, dragging within one Mac, and vertical and horizontal scrolling. Ordinary trackpad movement and clicks follow the same path when macOS reports them as mouse events.
+- Exclude clipboard, file, and audio sharing, screen recording, multitouch gestures, and internet access. Login screens, locked screens, and protected macOS input are out of scope.
+- Require fresh approval after a restart, screen lock, or network loss. Save only the selected side. Each session needs new consent.
 
-## Perilaku yang bisa diuji
+## Acceptance tests
 
-| ID | Kejadian | Hasil yang diharapkan |
+| ID | Event | Expected result |
 | --- | --- | --- |
-| G1 | Aplikasi dibuka atau pengguna belum memilih peran | Menu bar tersedia. Jaringan tetap diam. Mouse dan keyboard tetap lokal. |
-| G2 | B siap menerima dan A mencari | A menampilkan B. Pilihan diidentifikasi dengan endpoint Bonjour, sehingga nama kembar tidak membuat aplikasi memilih otomatis. B menolak koneksi kedua selama sesi berlangsung. |
-| G3 | Hanya satu Mac menyetujui, kode ditolak, atau waktu habis | Tidak ada input yang diteruskan. Penolakan atau 90 detik tanpa kedua persetujuan menutup sesi dan membuang kunci. |
-| G4 | Gerakan pertama yang melintasi tepi aktif | Proses perpindahan pada kejadian itu juga, tanpa timer, pintasan, klik, atau dorongan tambahan. Pertahankan tujuan saat ini jika gerakan berhenti tepat di batas, sejajar tepi, mengarah ke dalam, atau ada tombol mouse atau keyboard ditekan. Sisakan 24 pt di kedua ujung tepi untuk sudut aktif macOS. |
-| G5 | Peralihan antarukuran layar | Ikuti sumbu pada tabel posisi. Gunakan sisa gerak yang melewati tepi untuk posisi masuk, minimal 1 pt ke dalam. Batasi ke layar tujuan dan abaikan gerak sintetis dari penempatan ulang agar kursor tidak berbalik sendiri. |
-| G6 | B sedang dikendalikan | Satu tindakan hanya berdampak pada B. Pertahankan jumlah klik, tombol yang sedang ditekan, arah dan satuan scroll. Saat drag, tunggu tombol dilepas sebelum bisa melintasi tepi. |
-| G7 | Izin ditolak, pintasan tidak tersedia, atau pemasangan filter input gagal | Tampilkan langkah pemulihan. Pertahankan kontrol lokal. Jangan memulai sesi yang tidak punya jalur keluar. |
-| G8 | Putus koneksi, salah satu aplikasi ditutup, sesi dikunci, Mac tertidur, izin dicabut, atau susunan layar berubah | Akhiri sesi segera saat terdeteksi. Kembalikan kursor A dan lepaskan semua tombol virtual milik sesi di B, termasuk saat drag atau pengulangan tombol. Buang peristiwa tertunda. |
-| G9 | Koneksi macet tanpa pemberitahuan | Masing-masing Mac memulihkan kontrolnya sendiri paling lambat 2,5 detik setelah respons terakhir. Tidak perlu menerima pesan penutup dari pasangannya. |
-| G10 | Ketikan pertama setelah masuk ke B atau kembali ke A | Mouse dan keyboard berpindah bersamaan pada keempat sisi. Hanya aplikasi aktif pada Mac tujuan yang menerima ketikan. Selama kursor di A, tidak ada pesan keyboard yang dikirim. |
-| G11 | Pintasan, pengulangan tombol, atau perpindahan saat tombol ditahan | Selesaikan pasangan tekan dan lepas pada Mac yang sama. Jangan gandakan pengulangan. Control–Option–G tetap lokal dan melepaskan semua tombol virtual. |
-| G12 | Input dilindungi, izin hilang, atau pesan input di luar kendali B | Tolak penerusan, hentikan sesi saat perlindungan atau kegagalan terdeteksi, lalu pulihkan kedua perangkat. Jangan teruskan input setelah sesi selesai atau simpan riwayat ketikan. |
+| G1 | The app opens or the user has yet to select a role | The menu bar is available. The network stays idle. Mouse and keyboard remain local. |
+| G2 | B is ready to receive and A searches | A lists B. Identify choices by Bonjour endpoint so duplicate names never cause automatic selection. B rejects a second connection during a session. |
+| G3 | Only one Mac approves, a code is rejected, or time expires | Forward no input. On rejection or after 90 seconds without both approvals, close the session and discard keys. |
+| G4 | First movement across the active edge | Switch on that event without a timer, shortcut, click, or extra push. Keep the current destination when movement ends exactly on the boundary, runs parallel to the edge, points inward, or occurs while any key or mouse button is held. Reserve 24 pt at each end for macOS Hot Corners. |
+| G5 | Crossing between displays of different sizes | Follow the axis in the placement table. Carry excess movement into the destination by at least 1 pt. Clamp to the destination and ignore synthetic repositioning events to prevent an immediate bounce back. |
+| G6 | B has control | Each action affects only B. Preserve click counts, held controls, scroll direction, and units. During a drag, wait for release before crossing. |
+| G7 | Permission denied, shortcut unavailable, or input filter installation fails | Show recovery steps and retain local control. Start a session only if there is a working exit path. |
+| G8 | Disconnect, app quit, lock, sleep, permission revocation, or display layout change | End the session immediately on detection. Restore A’s pointer and release all virtual controls the session holds on B, including during a drag or key repeat. Discard pending events. |
+| G9 | Connection silently stalls | Each Mac restores local control independently within 2.5 seconds of the last response, even without a closing message from its peer. |
+| G10 | First keystroke after entering B or returning to A | Switch mouse and keyboard together on all four sides. Only the active app on the destination receives the key. Send no keyboard messages while the pointer is on A. |
+| G11 | Shortcuts, key repeats, or crossing with a control held | Complete each press and release on the same Mac. Avoid duplicate repeats. Keep Control–Option–G local and release all virtual controls. |
+| G12 | Protected input, loss of permission, or input outside B’s control period | Reject the input. Stop on detection of protection or failure and restore both devices. Never forward input after the session or retain typing history. |
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Lokal
-    Lokal --> Pencarian: Pilih peran
-    Pencarian --> Verifikasi: Pilih pasangan
-    Verifikasi --> Siap: Kedua Mac setuju
-    Siap --> KendaliB: Lewati tepi A
-    KendaliB --> Siap: Kembali lewat tepi B
-    Pencarian --> Lokal: Batal
-    Verifikasi --> Lokal: Tolak atau kedaluwarsa
-    Siap --> Lokal: Putus atau gangguan
-    KendaliB --> Lokal: Putus atau gangguan
+    [*] --> Local
+    Local --> Discovery: Choose a role
+    Discovery --> Verification: Select a Mac
+    Verification --> Ready: Both Macs approve
+    Ready --> ControllingB: Cross A's edge
+    ControllingB --> Ready: Return across B's edge
+    Discovery --> Local: Cancel
+    Verification --> Local: Decline or expire
+    Ready --> Local: Disconnect or failure
+    ControllingB --> Local: Disconnect or failure
 ```
 
-**Siap** berarti koneksi sudah aktif dan kedua perangkat masih di A. **KendaliB** adalah satu-satunya keadaan yang mengizinkan input dari A diterapkan di B. Saat kembali dari B ke A, pengguna bisa berpindah lagi tanpa mencocokkan kode selama sesi yang sama.
+**Ready** means the connection is active and both devices still control A. Only **ControllingB** allows B to apply input from A. Once back on A, the user can cross again without comparing codes during the same session.
 
-## Desain teknis yang diusulkan
+## Proposed technical design
 
-**Aplikasi.** Swift, AppKit, dan sebuah `NSStatusItem`. Menu menampilkan Mac yang aktif, **Posisi Mac B**, **Putuskan**, dan **Keluar**. Gunakan [ikon MouseLane](../../brand/README.md) sesuai status koneksi. Jendela kecil menampilkan satu keputusan per tahap. Gunakan bahasa Indonesia, kontrol dan tipografi sistem, serta tampilan terang atau gelap yang mengikuti macOS. Tampilkan peran dan status dengan teks agar tetap jelas tanpa membedakan warna. Hindari animasi berulang dan pembaruan antarmuka untuk setiap gerakan mouse.
+Build the app in Swift with AppKit and an `NSStatusItem`. Show the active Mac, **Mac B Position**, **Disconnect**, and **Quit** in the menu. Use the [MouseLane icons](../../brand/README.md) for the connection state. Keep each step in a small window with one decision. This draft originally proposed Indonesian text. The shipping app uses English. Use system controls and typography, follow macOS light and dark appearance, and label roles and states in text so they remain clear without color. Avoid looping animations and UI updates for every pointer movement.
 
-**Izin.** Jelaskan fungsi Accessibility sebelum pengguna mengizinkannya. Minta akses jaringan lokal setelah pengguna memilih peran. Deklarasikan `NSLocalNetworkUsageDescription` dan `NSBonjourServices`. Periksa kebutuhan [Input Monitoring](https://support.apple.com/id-id/guide/mac-help/mchl4cedafb6/mac) di pengirim dan jelaskan akses ke mouse serta keyboard sebelum memintanya. Hormati [Secure Event Input](https://developer.apple.com/library/archive/technotes/tn2150/_index.html) di kedua Mac. Jangan mencoba melewatinya atau menganggap semua kolom sandi dapat dikenali. Jangan meminta izin perekaman layar. Lihat [panduan izin jaringan Apple](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy) dan [dokumentasi CGEvent](https://developer.apple.com/documentation/coregraphics/cgevent).
+### Permissions
 
-**Penemuan.** Penerima mengumumkan layanan `_mouselane._tcp` pada domain `local.`. Pengirim memakai `NWBrowser`. Batasi `NWListener` ke tautan lokal dengan [acceptLocalOnly](https://developer.apple.com/documentation/network/nwparameters/acceptlocalonly). Tutup pencarian saat pasangan dipilih. Berhenti mengumumkan perangkat ketika sesi dimulai. Gunakan nama perangkat untuk pemilihan dan kode untuk memverifikasi pasangan.
+Explain Accessibility before asking for it. Request local network access after role selection. Declare `NSLocalNetworkUsageDescription` and `NSBonjourServices`. Check whether the sender needs [Input Monitoring](https://support.apple.com/en-us/guide/mac-help/mchl4cedafb6/mac) and explain access to both devices before requesting it. Respect [Secure Event Input](https://developer.apple.com/library/archive/technotes/tn2150/_index.html) on both Macs. Never bypass it or assume every password field is detectable. Avoid requesting screen recording permission. See [Apple’s local network privacy guidance](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy) and [CGEvent documentation](https://developer.apple.com/documentation/coregraphics/cgevent).
 
-**Sesi.** Pakai satu koneksi TCP persisten melalui Network.framework. Aktifkan [`noDelay`](https://developer.apple.com/documentation/network/nwprotocoltcp/options/nodelay) untuk menonaktifkan algoritme Nagle. TCP tetap bisa menunda data ketika paket hilang. Bandingkan perilaku ini pada LAN stabil dan Wi-Fi padat sebelum memutuskan perlu tidaknya jalur gerak terpisah.
+### Discovery and transport
 
-**Jalur input.** Siapkan koneksi, kunci, dimensi layar, dan pemetaan koordinat sebelum kursor menyeberang. Tangani kejadian mouse dan keyboard tanpa menunggu utas antarmuka. Kirim setiap tombol dan gerakan pertama segera tanpa menunggu timer, gambar berikutnya, atau konfirmasi jaringan per kejadian. Jangan jalankan operasi jaringan yang memblokir, penulisan log, atau pemindaian layar di callback input. Saat B menerima beberapa posisi sekaligus, terapkan posisi terakhir dari setiap rangkaian gerak berurutan sebelum memproses klik, tombol keyboard, atau scroll berikutnya. Jangan putar ulang posisi lama satu per satu.
+The receiver advertises `_mouselane._tcp` in the `local.` domain. The sender uses `NWBrowser`. Restrict `NWListener` to local links with [acceptLocalOnly](https://developer.apple.com/documentation/network/nwparameters/acceptlocalonly). Stop browsing after selection and stop advertising when the session begins. Use device names for selection and codes for verification.
 
-**Persetujuan dan privasi.** Prototipe akan memakai [CryptoKit](https://developer.apple.com/documentation/cryptokit/sharedsecret) dengan pasangan kunci X25519 baru per sesi. Kedua pihak lebih dulu bertukar komitmen SHA-256 yang mengikat versi protokol berbagi mouse dan keyboard, peran, dan kunci publik, kemudian membuka dan memverifikasinya. Gunakan HKDF-SHA256 dengan konteks sesi untuk memisahkan kunci per arah dan kode pembanding. Bandingkan enam angka yang diturunkan secara lokal pada masing-masing perangkat. Jangan memakai kode sebagai kunci enkripsi atau mengirimkannya sebagai persetujuan.
+Use one persistent TCP connection through Network.framework. Enable [`noDelay`](https://developer.apple.com/documentation/network/nwprotocoltcp/options/nodelay) to disable Nagle’s algorithm. Packet loss can still delay TCP data. Compare a stable LAN and congested Wi-Fi before deciding whether motion needs a separate path.
 
-Enkripsi dan autentikasi setiap pesan setelah pertukaran kunci, termasuk persetujuan, dengan AES-GCM. Tiap arah memakai penghitung urutannya sendiri sebagai nonce unik per kunci. Tolak versi yang tak dikenali, pesan rusak, pengulangan pesan, dan input sebelum kedua pihak setuju. Batasi sesi ke satu pasangan dan hapus kunci dari status aplikasi saat berhenti. Jangan simpan riwayat input, kode, atau kunci ke berkas log. Tinjau protokol sebelum mengaktifkan kendali nyata. Keberadaan enkripsi saja tidak membuktikan keamanan pemasangan.
+Prepare the connection, session keys, display dimensions, and coordinate mapping before crossing. Process mouse and keyboard events independently of the UI thread. Send every key and the first movement immediately without waiting for a timer, the next frame, or an acknowledgment per event. Keep blocking network operations, log writes, and display scans out of the input callback. When B receives several positions together, apply the latest position in each consecutive run before the next click, key, or scroll. Skip intermediate positions in that run.
 
-**Peristiwa mouse.** Setelah kedua pihak setuju, proses kejadian melalui [filter CGEvent](https://developer.apple.com/documentation/coregraphics/cgeventtapoptions/defaulttap) di A. Di B, terapkan kejadian tersebut dengan [CGEvent.post](https://developer.apple.com/documentation/coregraphics/cgevent/post%28tap%3A%29). Pengirim menghitung koordinat absolut di layar B dalam satuan point. Saat B aktif, sembunyikan kursor A dan pastikan A tidak ikut menerima klik. Tampilkan kembali saat A mengambil alih, termasuk jika macOS menonaktifkan filter.
+### Approval and privacy
 
-**Keyboard.** Kirim [kode tombol virtual](https://developer.apple.com/documentation/coregraphics/cgkeycode), status tekan atau lepas, modifier, dan [penanda pengulangan](https://developer.apple.com/documentation/coregraphics/cgeventfield/keyboardeventautorepeat) hanya dalam keadaan **KendaliB**. Jangan membaca teks aplikasi atau clipboard. Saat di A, teruskan kejadian secara lokal. Pertahankan hanya status sementara tombol yang masih ditekan untuk mencegah perpindahan di tengah pintasan. Hindari mencatat kode tombol, isi pesan, dan urutan ketikan dalam log atau diagnostik.
+The prototype uses [CryptoKit](https://developer.apple.com/documentation/cryptokit/sharedsecret) with a fresh X25519 key pair per session. Both sides exchange SHA-256 commitments covering the mouse and keyboard protocol version, role, and public key, then reveal and verify them. Use HKDF-SHA256 with session context to separate directional keys and the comparison code. Compare the six digits derived locally on each Mac. Never use the code as an encryption key or send it as approval.
 
-Gunakan satu urutan pesan untuk kedua perangkat. Tempatkan `enter` sebelum input pertama di B, lalu `leave` setelah input terakhir. Tolak pesan yang salah arah atau di luar rentang itu. Lepaskan tombol virtual milik sesi saat berhenti dan buang sisa antrean tanpa memutar ulang input di A. Keyboard fisik B tetap milik B.
+Encrypt and authenticate each message after key exchange, including approvals, using AES-GCM. Each direction uses its own sequence counter as a unique nonce per key. Reject unknown versions, malformed messages, replays, and input before mutual consent. Limit a session to one peer and remove keys from app state on shutdown. Keep input history, codes, and keys out of logs. Review the protocol before enabling real control. Encryption alone cannot establish that pairing is secure.
 
-**Aliran data.** Untuk prototipe, gunakan rekaman terenkripsi 32 byte di atas TCP, di luar header jaringan. Empat bilangan 32 bit dalam urutan byte jaringan membawa jenis pesan dan tiga nilai. Tag autentikasi berukuran 16 byte. Penerima mengumpulkan potongan data hingga satu rekaman lengkap dan memproses beberapa rekaman yang datang bersamaan.
+### Mouse and keyboard events
 
-| Pesan | Data | Aturan |
+After mutual approval, process events through a [CGEvent tap](https://developer.apple.com/documentation/coregraphics/cgeventtapoptions/defaulttap) on A. Apply events on B with [CGEvent.post](https://developer.apple.com/documentation/coregraphics/cgevent/post%28tap%3A%29). The sender calculates absolute positions on B’s display in points. While B has control, hide A’s pointer and keep clicks from reaching A. Restore the pointer when control returns to A, including when macOS disables the tap.
+
+Send [virtual key codes](https://developer.apple.com/documentation/coregraphics/cgkeycode), press or release state, modifiers, and [repeat flags](https://developer.apple.com/documentation/coregraphics/cgeventfield/keyboardeventautorepeat) only in **ControllingB**. Never read app text or clipboard contents. While on A, pass events through locally. Keep only transient state for held controls to avoid switching in the middle of a shortcut. Exclude key codes, message contents, and keystroke sequences from logs and diagnostics.
+
+Use one ordered stream for both devices. Send `enter` before the first input on B and `leave` after the last. Reject messages sent in the wrong direction or outside that interval. On shutdown, release virtual controls owned by the session and discard the remaining queue without replaying it on A. B’s physical keyboard stays local to B.
+
+### Data flow
+
+For the prototype, use encrypted 32-byte TCP records excluding network headers. Four 32-bit integers in network byte order carry the message type and three values. The authentication tag takes 16 bytes. The receiver buffers fragments until a record is complete and handles multiple records arriving together.
+
+| Message | Data | Rule |
 | --- | --- | --- |
-| `approve` | Dimensi layar dan peran | Tepat satu per pihak. Validasi sebelum membuka jalur input. |
-| `enter`, `move`, `leave` | Posisi absolut jika relevan | Selama satu pengiriman berjalan, gantikan hanya rentetan `move` berturut-turut dengan posisi terbaru. |
-| `down`, `up` | Tombol dan jumlah klik | Terapkan di posisi terakhir. Dilarang mengurutkan ulang atau menggabungkannya. |
-| `keyDown`, `keyUp`, `modifier` | Kode tombol, status modifier, dan penanda pengulangan atau tekan | Teruskan sesuai urutan. Jangan gabungkan tombol, gerak di kedua sisi suatu tombol, atau pengulangan. |
-| `lines`, `pixels` | Delta vertikal dan horizontal bertanda | Pertahankan satuan dan arah. |
-| `ping`, `pong` | Nomor permintaan | Kirim tiap 500 ms selama sesi aktif. Hanya balasan yang cocok memperbarui waktu respons terakhir. |
+| `approve` | Display dimensions and role | Exactly one per peer. Validate before enabling input. |
+| `enter`, `move`, `leave` | Absolute position when applicable | While a send is in flight, replace only consecutive `move` messages with the latest position. |
+| `down`, `up` | Button and click count | Apply at the last position. Preserve order and keep each message separate. |
+| `keyDown`, `keyUp`, `modifier` | Key code, modifier state, and repeat or press flag | Preserve order. Keep keys, repeats, and moves on either side of a key event separate. |
+| `lines`, `pixels` | Signed vertical and horizontal deltas | Preserve units and direction. |
+| `ping`, `pong` | Request number | Send a request every 500 ms during a session. Only a matching reply updates the last response time. |
 
-Batasi antrean aplikasi ke 64 pesan tertunda. Bila penuh setelah penggabungan gerak, akhiri sesi secara aman. Hentikan juga sesi jika tidak ada balasan sah selama 2 detik. Matikan timer saat tidak tersambung. Jalur pemulihan harus aman dipanggil berkali-kali.
+Limit the app queue to 64 pending messages. End the session safely if the queue remains full after combining moves or if there is no valid reply for 2 seconds. Stop timers when disconnected. Make recovery safe to run repeatedly.
 
-## Anggaran performa dan pembuktian
+## Performance targets and verification
 
-Semua nilai berikut adalah **target awal per Mac**. Ukur pada build Release dengan jendela pengaturan tertutup. Catat model Mac, macOS, refresh rate, jenis mouse dan keyboard, frekuensi pelaporan, jaringan, dan versi build. Laporkan masing-masing Mac secara terpisah.
+These are **initial targets per Mac**. Measure a Release build with settings closed. Record the Mac model, macOS version, refresh rate, mouse and keyboard types, polling rate, network, and build version. Report results separately for each Mac.
 
-| ID | Metrik | Target dan cara ukur |
+| ID | Metric | Target and method |
 | --- | --- | --- |
-| P1 | Ukuran terpasang | `MouseLane.app` Universal ≤ 10 MiB tanpa simbol debug. Ukur ukuran bundle setelah ditandatangani. |
-| P2 | Memori | Physical footprint ≤ 50 MiB setelah 5 menit terhubung tanpa aktivitas. Catat juga puncak selama pemakaian. |
-| P3 | CPU | Rata-rata ≤ 0,5% dari satu inti saat terhubung tanpa gerak selama 5 menit dan ≤ 5% saat bergerak 60 detik pada 125 Hz. Ulangi pada 1.000 Hz sebagai uji beban. |
-| P4 | Tambahan jeda yang terlihat | Dibanding perangkat lokal, selisih p95 ≤ 1/120 detik (≈ 8,3 ms) dan selisih p99 ≤ 1/60 detik (≈ 16,7 ms). Nilai gerak, klik, dan ketikan secara terpisah. |
-| P5 | Ketepatan | Selama 100 kali perpindahan bolak-balik per sisi serta masing-masing 1.000 pasang tekan/lepas untuk mouse dan keyboard, tidak ada klik atau ketikan hilang, rangkap, salah tujuan, atau tombol tertahan. |
-| P6 | Pemulihan | Ulangi pemutusan saat drag dan saat menahan modifier, masing-masing 10 kali. Kedua Mac pulih tanpa bantuan dalam ≤ 2,5 detik pada setiap percobaan. |
-| P7 | Gerak tersendat | Selama 10 menit gerak kontinu di B, proporsi frame tanpa perubahan posisi boleh naik paling banyak 0,1 poin persentase dibanding mouse lokal. Tidak boleh ada jeda lebih dari 3 interval refresh layar B, yaitu 50 ms pada 60 Hz atau 25 ms pada 120 Hz. |
-| P8 | Menyeberang layar | Untuk tiap sisi dan arah, p95 sela perpindahan ≤ satu interval refresh layar yang lebih lambat ditambah 1/120 detik. Targetnya 25 ms jika layar yang lebih lambat berjalan pada 60 Hz. |
+| P1 | Installed size | Universal `MouseLane.app` ≤ 10 MiB without debug symbols. Measure the signed bundle. |
+| P2 | Memory | Physical footprint ≤ 50 MiB after 5 connected, idle minutes. Also record peak usage. |
+| P3 | CPU | Average ≤ 0.5% of one core over 5 connected, idle minutes and ≤ 5% over 60 seconds of movement at 125 Hz. Repeat at 1,000 Hz under load. |
+| P4 | Added visible delay | Against a directly connected device, p95 difference ≤ 1/120 second (≈ 8.3 ms) and p99 difference ≤ 1/60 second (≈ 16.7 ms). Measure motion, clicks, and typing separately. |
+| P5 | Accuracy | For 100 round trips per side and 1,000 press/release pairs each for mouse and keyboard, allow no lost, duplicate, misdirected, or stuck inputs. |
+| P6 | Recovery | Disconnect 10 times mid-drag and 10 times while holding a modifier. Both Macs must recover unaided within 2.5 seconds every time. |
+| P7 | Stutter | During 10 minutes of continuous movement on B, the fraction of frames with unchanged position may rise by at most 0.1 percentage points over a local mouse. No gap may exceed 3 refresh intervals on B, or 50 ms at 60 Hz and 25 ms at 120 Hz. |
+| P8 | Screen crossing | For each side and direction, p95 crossing gap ≤ one refresh interval of the slower display plus 1/120 second. At 60 Hz on the slower display, the target is 25 ms. |
 
-### Pengukuran pada dua Mac
+### Measurements on two Macs
 
-Uji Ethernet dan Wi-Fi stabil secara terpisah. Untuk pengujian acuan, gunakan p95 RTT jaringan ≤ 5 ms. Lakukan juga uji saat Wi-Fi padat dan laporkan hasilnya dalam kelompok tersendiri. RTT mengukur waktu pulang-pergi jaringan. Angka itu tidak mencakup pembacaan mouse dan penyegaran layar.
+Test stable Ethernet and Wi-Fi separately. Use a p95 network RTT of ≤ 5 ms for baseline tests. Test congested Wi-Fi separately and report it as a distinct group. Network round-trip time excludes mouse polling and display refresh.
 
-1. **Gerak, klik, dan ketikan (P4).** Rekam perangkat input dan layar B bersama dengan kamera eksternal minimal 240 fps. Gunakan layar, mouse, keyboard, refresh rate, dan laju pelaporan yang sama. Ukur awal gerak fisik hingga perubahan posisi pertama. Untuk klik dan ketikan uji, gunakan indikator visual yang identik di B dan ukur dari penekanan fisik hingga indikator berubah.
-2. **Sebaran hasil.** Ambil minimal 1.000 sampel tiap jenis tindakan untuk setiap kondisi menggunakan data uji tanpa informasi pribadi, termasuk pembanding langsung di B. Hitung p50, p95, p99, dan maksimum. Kurangi p95 langsung dari p95 melalui A, lalu ulangi untuk p99. Selisih ini membandingkan dua distribusi. Gerakan individual bisa memiliki jeda lebih besar. Bandingkan nilai sebelum pembulatan. Pada 240 fps, satu frame pengukuran sekitar 4,17 ms. Ulangi dengan kamera yang lebih cepat jika hasil dekat batas.
-3. **Gerak kontinu (P7).** Gerakkan mouse dengan lintasan berulang di dalam layar, cukup cepat untuk menghasilkan perubahan posisi setiap refresh. Gunakan laju refresh tetap. Hitung berapa kali posisi kursor tidak berubah dari satu refresh layar ke refresh berikutnya selama mouse terus bergerak. Bagi dengan jumlah interval refresh layar yang diamati. Gunakan frame layar, bukan frame kamera. Bandingkan dengan percobaan lokal pada lintasan dan laju yang sama. Laporkan juga jeda terburuk. Dengan dua ukuran ini, jeda pendek yang sering berulang ikut terdeteksi.
-4. **Tepi layar (P8).** Rekam kedua layar sekaligus. Hitung dari perubahan posisi terakhir di layar asal sampai perubahan pertama di tujuan. Pakai 100 perjalanan bolak-balik per sisi dari P5. Laporkan p95 dan maksimum secara terpisah untuk perjalanan pergi dan kembali. Ulangi setelah mouse diam selama 60 detik dan catat jeda gerakan pertama secara terpisah.
+1. **Movement, clicks, and typing (P4)**. Film the input device and B’s screen together with an external camera at 240 fps or higher. Keep the display, mouse, keyboard, refresh rate, and polling rate constant. Measure from the start of physical movement to the first visible change in position. For clicks and test keystrokes, use identical visual indicators on B and time each physical press until its indicator changes.
+2. **Distributions**. Collect at least 1,000 nonpersonal test samples per action for each condition, including the direct baseline on B. Calculate p50, p95, p99, and maximum. Subtract direct p95 from p95 through A and repeat for p99. These differences compare distributions. Individual actions may have longer delays. Compare values before rounding. A 240 fps camera resolves about 4.17 ms per frame. Repeat with a faster camera if results approach a limit.
+3. **Continuous motion (P7)**. Move the mouse along a repeating path inside the screen fast enough to change position every refresh. Use a fixed refresh rate. Count display intervals in which the pointer remains in place despite continuous motion and divide by the total number of display intervals observed. Count display refreshes independently of camera frames. Compare with a local run at the same speed along the same path. Also report the worst gap. Together, these measures expose frequent short pauses.
+4. **Screen edges (P8)**. Film both screens together. Measure from the last position change on the source to the first on the destination. Use P5’s 100 round trips per side. Report p95 and maximum separately for each direction. Repeat after 60 seconds of inactivity and report the first movement delay separately.
 
-Jika salah satu target acuan gagal, catat titik lambat dan ulangi pengujian setelah diperbaiki. Jangan menghapus sampel terburuk atau mencampur hasil antarkoneksi. Uji satu Mac atau simulasi saja belum cukup untuk menyatakan P4–P8 terpenuhi.
+If a baseline target fails, identify the slow stage and repeat after correction. Keep the worst samples and separate results by connection type. Single-Mac tests and simulations alone cannot establish P4–P8.
 
-## Kriteria rilis
+## Release criteria
 
-Versi pertama siap dibagikan jika G1–G12 dan P1–P8 terverifikasi, persetujuan dan pemulihan ditinjau, serta pemasangan dari DMG diuji pada dua Mac. Jalankan uji tanpa internet dan tanpa alat pengembang terpasang di Mac penerima. Catat secara terpisah model atau versi macOS yang belum diuji.
+This proposal considers the first version ready to distribute once G1–G12 and P1–P8 are verified, consent and recovery have been reviewed, and installation from the DMG has been tested on two Macs. Test offline with no developer tools on the receiving Mac. List untested models and macOS versions separately.
 
-Paket lokal untuk pengembangan diberi label **uji internal**. Distribusi langsung yang mudah dibuka pengguna direncanakan memakai Developer ID Application, Hardened Runtime, dan notarisasi Apple. Ikuti [panduan distribusi Apple](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution/). Sertifikat dan akses notarisasi perlu tersedia pada tahap rilis. Pengguna tidak diminta mematikan Gatekeeper.
+Label local development packages **internal test**. The planned direct distribution uses Developer ID Application, Hardened Runtime, and Apple notarization. Follow [Apple’s distribution guide](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution/). Release requires the appropriate certificate and notarization access. Keep Gatekeeper enabled.

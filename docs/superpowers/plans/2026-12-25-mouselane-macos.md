@@ -1,193 +1,195 @@
-# MouseLane untuk macOS · Rencana implementasi
+# MouseLane for macOS · Implementation plan
 
-> Kerjakan sesuai urutan dan tandai langkah yang sudah dibuktikan. Untuk pengerjaan dengan Superpowers, gunakan `superpowers:executing-plans` atau `superpowers:subagent-driven-development`.
+This is the original plan for specification v0.3. The checkboxes reflect the planning stage. For the current app, see the [installation guide](../../installation.md).
 
-**Tujuan**
+> Work in order and check off each step once verified. When working with Superpowers, use `superpowers:executing-plans` or `superpowers:subagent-driven-development`.
 
-Dua Mac di jaringan lokal berbagi satu mouse dan satu keyboard melalui satu aplikasi yang sama, dengan tambahan jeda yang terukur dan jalur pemulihan lokal.
+**Goal**
 
-**Arsitektur**
+Share one mouse and keyboard between two Macs on a local network using the same app on each Mac. Measure the added latency and provide a local recovery path.
 
-Pisahkan logika perpindahan, sesi, dan pengiriman dari akses ke mouse dan keyboard fisik. Uji dua ujung koneksi dengan perangkat input simulasi terlebih dahulu. AppKit kemudian menghubungkan komponen itu ke menu bar, izin sistem, dan Core Graphics dalam satu proses per Mac.
+**Architecture**
 
-**Teknologi**
+Keep routing, sessions, and transport separate from physical mouse and keyboard access. Test both ends of the connection with simulated input first. AppKit then connects those components to the menu bar, system permissions, and Core Graphics in one process per Mac.
 
-Swift, Swift Package Manager, AppKit, Core Graphics, Network.framework, CryptoKit, dan XCTest.
+**Technology**
 
-**Acuan**
+Swift, Swift Package Manager, AppKit, Core Graphics, Network.framework, CryptoKit, and XCTest.
 
-[Spesifikasi v0.3 dan kriteria G1–G12 serta P1–P8](../specs/2026-12-25-mouselane-macos.md). [Logo dan ikon](../../brand/README.md) sudah tersedia. Integrasi dengan aplikasi dan pengujian di dua Mac masih direncanakan.
+**References**
 
-## Batasan bersama
+[Specification v0.3 and criteria G1–G12 and P1–P8](../specs/2026-12-25-mouselane-macos.md). The [logo and icons](../../brand/README.md) were available when this plan was written. App integration and testing on two Macs were still ahead.
 
-- Usulan awal macOS 13 atau lebih baru, Apple silicon dan Intel dalam satu aplikasi Universal.
-- Satu `MouseLane.app` dari satu DMG. Tanpa server eksternal, runtime tambahan, atau layanan latar terpisah.
-- Mouse dan keyboard memiliki satu tujuan. Teruskan input hanya di jaringan lokal saat kursor ada di B dan kedua Mac menyetujuinya. Jangan simpan ketikan atau bagikan gambar, suara, clipboard, atau file.
-- Gunakan bahasa Indonesia, kontrol dan tipografi sistem, serta tampilan terang atau gelap yang mengikuti macOS.
-- Setiap sesi memerlukan persetujuan baru. Simpan hanya pilihan sisi.
-- Pertahankan kontrol lokal saat terjadi kesalahan. Jangan pasang filter atau teruskan input sebelum kedua Mac menyetujui sesi.
-- Perpindahan harus otomatis pada keempat sisi, tanpa tombol, waktu tunggu, atau dorongan ekstra. Siapkan jalur input sebelum perpindahan pertama. Saat ada tombol yang masih ditekan, pertahankan tujuan sampai tombol dilepas dan kursor bergerak keluar.
-- Target P1–P8 dinilai memakai build Release. Ukur p95 dan p99, jeda maksimum, dan waktu perpindahan. Jangan menyimpulkan kelancaran di dua Mac dari uji loopback.
+## Shared constraints
 
-## Fokus tinjauan
+- Initially target macOS 13 or later with one universal app for Apple silicon and Intel.
+- Distribute one `MouseLane.app` in one DMG. Require no external server, extra runtime, or separate background service.
+- Keep the mouse and keyboard on the same destination. Forward input only over the local network while the pointer is on B and both Macs have approved. Never store keystrokes or share images, audio, clipboard contents, or files.
+- Use system controls and typography and follow macOS light and dark appearance. The original plan specified Indonesian text. The shipping app uses English.
+- Require new consent for every session. Save only the selected side.
+- Preserve local control on failure. Wait for both approvals before installing input filters or forwarding input.
+- Switch automatically on all four sides without a button, delay, or extra push. Prepare the input path before the first crossing. While a key or button is down, keep the current destination until release and further outward movement.
+- Evaluate P1–P8 on a Release build. Measure p95 and p99, maximum delay, and crossing time. Loopback results alone cannot establish smooth operation on two Macs.
 
-| Risiko | Perilaku yang harus dibuktikan | Tahap |
+## Review priorities
+
+| Risk | Behavior to verify | Task |
 | --- | --- | --- |
-| Perbedaan skala Retina dan ukuran layar | Titik masuk mengikuti proporsi tinggi atau lebar sesuai sisi dan tidak langsung memantul | 1 |
-| Gerak sesekali terhenti atau sering tersendat sebentar | Ukur jeda terburuk dan frekuensi frame yang terlewat, termasuk saat beban jaringan naik | 5, 8 |
-| Pengguna langsung mengetik setelah berpindah | Hanya Mac yang dituju menerima tombol pertama, termasuk saat kembali ke A | 1, 4, 6, 8 |
-| Tombol ditahan dan koneksi putus | Lepaskan semua tombol virtual tepat sekali dan buang input tertunda | 3, 6, 8 |
-| Gerakan menumpuk di sekitar klik | Klik tetap di posisi saat tombol ditekan, setiap tombol dilepas tepat sekali | 2, 6 |
-| Persetujuan atau data dari sesi lama tiba terlambat | Pesan dibuang dan sesi baru tetap terkunci | 3, 4 |
-| Dua Mac memakai nama yang sama | Pemilihan berdasarkan endpoint, tetap memerlukan pencocokan kode | 4 |
-| Koneksi hilang ketika ada drag | Kedua Mac pulih sendiri, termasuk bila pesan penutup tidak sampai | 3, 6, 8 |
+| Different Retina scales and display sizes | Entry preserves proportional height or width for the chosen side without bouncing back | 1 |
+| Occasional stalls or frequent brief pauses | Measure the worst gap and frequency of missed frames, including under network load | 5, 8 |
+| Typing immediately after crossing | Only the intended Mac receives the first key, including on return to A | 1, 4, 6, 8 |
+| Disconnect with a control held | Release every virtual control exactly once and discard pending input | 3, 6, 8 |
+| A backlog of movements around a click | Keep the click at the position where the button went down and release each button exactly once | 2, 6 |
+| Late approval or data from an old session | Discard the message and keep the new session locked | 3, 4 |
+| Two Macs with the same name | Select by endpoint and still require a code match | 4 |
+| Connection loss during a drag | Both Macs recover independently, even if the closing message never arrives | 3, 6, 8 |
 
-## Urutan dan struktur berkas
+## Sequence and file layout
 
-| Tahap | Hasil yang bisa dievaluasi | Kriteria |
+| Tasks | Result to evaluate | Criteria |
 | --- | --- | --- |
-| 1–2 | Simulasi perpindahan dan antrean input tanpa akses sistem | G4–G6, G10–G11 |
-| 3–4 | Dua ujung koneksi bertukar pesan uji yang telah disetujui | G2–G3, G8–G9 |
-| 5–6 | Versi internal dengan menu bar, mouse, dan keyboard nyata | G1–G12 |
-| 7–8 | Paket Universal dan laporan pengujian dua Mac | P1–P8 |
+| 1–2 | Simulated crossings and input queues without system access | G4–G6, G10–G11 |
+| 3–4 | Two endpoints exchange approved test messages | G2–G3, G8–G9 |
+| 5–6 | Internal app with menu bar and physical mouse and keyboard | G1–G12 |
+| 7–8 | Universal package and two-Mac test report | P1–P8 |
 
-Di bawah ini, `Core/` merujuk ke `Sources/MouseLaneCore/`, `App/` ke `Sources/MouseLane/`, dan `Tests/` ke `Tests/MouseLaneCoreTests/`. Satu target pustaka lokal berisi logika yang dapat diuji, satu target aplikasi menghasilkan executable. Target uji tidak disertakan dalam DMG.
+Below, `Core/` means `Sources/MouseLaneCore/`, `App/` means `Sources/MouseLane/`, and `Tests/` means `Tests/MouseLaneCoreTests/`. One local library target contains testable logic. One app target produces the executable. Exclude test targets from the DMG.
 
 ---
 
-## Task 1. Perpindahan tanpa perangkat fisik
+## Task 1. Model crossings without physical devices
 
-**Berkas baru** · `Package.swift`, `Core/PointerRoute.swift`, `Tests/PointerRouteTests.swift`.
+**New files** · `Package.swift`, `Core/PointerRoute.swift`, `Tests/PointerRouteTests.swift`.
 
-**Kontrak** · `PointerRoute(local: CGRect, remote: CGSize, side: Side, adjacentDisplays: [CGRect])` menerima `step(_ sample: MouseSample) -> RouteAction`. Gunakan koordinat global di A dan koordinat relatif terhadap layar utama di B. `RouteAction` membedakan input lokal, masuk, bergerak, dan kembali.
+**Contract** · `PointerRoute(local: CGRect, remote: CGSize, side: Side, adjacentDisplays: [CGRect])` accepts `step(_ sample: MouseSample) -> RouteAction`. Use global coordinates on A and coordinates relative to the main display on B. `RouteAction` distinguishes local input, entry, movement, and return.
 
-- [ ] Buat target pustaka dan tes `testFirstCrossingOnEachSide` dengan layar A 1441 × 901 pt dan B 1921 × 1081 pt. Mulai di tengah tepi yang dipilih dan gerakkan 1 pt keluar. Harapkan `.enter` pada sampel pertama dengan posisi di B sesuai tabel.
+- [ ] Create the library target and `testFirstCrossingOnEachSide` using a 1441 × 901 pt display on A and 1921 × 1081 pt on B. Start at the center of the selected edge and move 1 pt outward. Expect `.enter` on the first sample at the position shown below.
 
-| `Side` | Tepi keluar di A | Titik masuk di B (x, y) | Tepi untuk kembali |
+| `Side` | Exit edge on A | Entry point on B (x, y) | Return edge |
 | --- | --- | --- | --- |
-| `.left` | kiri | (1919, 540) | kanan |
-| `.right` | kanan | (1, 540) | kiri |
-| `.above` | atas | (960, 1079) | bawah |
-| `.below` | bawah | (960, 1) | atas |
+| `.left` | Left | (1919, 540) | Right |
+| `.right` | Right | (1, 540) | Left |
+| `.above` | Top | (960, 1079) | Bottom |
+| `.below` | Bottom | (960, 1) | Top |
 
-- [ ] Jalankan `swift test --filter PointerRouteTests`. Pastikan kegagalan pertama menunjukkan bahwa logika perpindahan belum ada.
-- [ ] Petakan koordinat sejajar tepi dengan `round(posisi / (panjangAsal - 1) × (panjangTujuan - 1))` setelah mengurangi asal layar. Gunakan y dan tinggi untuk kiri/kanan, x dan lebar untuk atas/bawah. Teruskan sisa gerakan melintasi tepi, minimal 1 pt. Saat kembali, tukar layar dan balik arah.
-- [ ] Uji keempat arah balik, gerak cepat yang melompati tepi, asal layar negatif, skala 1× ke 2×, dimensi tidak valid, area 24 pt di kedua ujung, tepi terhalang, dan drag. Gerak sejajar, berhenti tepat di batas, atau peristiwa sintetis tidak boleh memindahkan kontrol. Pastikan `XCTAssertEqual(route.owner, .local)` setelah kembali.
-- [ ] Uji `testHeldKeyBlocksBothDirections`. Selama tombol mouse, keyboard, atau modifier ditahan, `step` menjaga tujuan saat ini. Setelah pelepasan, gerak keluar berikutnya memindahkan keduanya bersama.
-- [ ] Jalankan kembali tes. Semua skenario G4–G5 harus lulus.
+- [ ] Run `swift test --filter PointerRouteTests`. Confirm the first failure points to missing routing logic.
+- [ ] After subtracting the screen origin, map the coordinate along the edge with `round(position / (sourceLength - 1) × (destinationLength - 1))`. Use y and height for left and right, x and width for top and bottom. Carry excess motion across the edge by at least 1 pt. Swap displays and reverse direction on return.
+- [ ] Test all four returns, fast movement past the edge, negative screen origins, 1× to 2× scaling, invalid dimensions, the 24 pt zone at both ends, blocked edges, and dragging. Keep control in place for parallel movement, stops exactly on the boundary, and synthetic events. Verify `XCTAssertEqual(route.owner, .local)` after returning.
+- [ ] Run `testHeldKeyBlocksBothDirections`. While a mouse button, key, or modifier is held, `step` keeps the current destination. The next outward movement after release switches both devices together.
+- [ ] Rerun the tests. All G4–G5 scenarios must pass.
 - [ ] Commit `feat: model pointer handoff between two displays`.
 
-## Task 2. Urutan input dan batas antrean
+## Task 2. Preserve input order and bound the queue
 
-**Berkas baru** · `Core/InputFrame.swift`, `Core/Outbox.swift`, `Tests/FrameTests.swift`.
+**New files** · `Core/InputFrame.swift`, `Core/Outbox.swift`, `Tests/FrameTests.swift`.
 
-**Kontrak** · `InputFrame.encode() -> Data` dan `InputFrame.init(decoding: Data) throws` menangani empat nilai Int32. `Outbox.offer(_ frame: InputFrame) throws` dan `pop() -> InputFrame?` mengelola pesan sebelum enkripsi.
+**Contract** · `InputFrame.encode() -> Data` and `InputFrame.init(decoding: Data) throws` handle four Int32 values. `Outbox.offer(_ frame: InputFrame) throws` and `pop() -> InputFrame?` manage messages before encryption.
 
-- [ ] Tulis `testFrameRoundTrip` dengan `XCTAssertEqual(frame.encode().count, 16)` dan `XCTAssertEqual(try InputFrame(decoding: frame.encode()), frame)` untuk setiap jenis pesan, termasuk scroll negatif.
-- [ ] Tulis `testMoveClickMove`. Masukkan gerak 1, gerak 2, tekan, gerak 3, gerak 4, lepas. Harapkan urutan gerak 2, tekan, gerak 4, lepas.
-- [ ] Tulis `testKeyboardBoundaries`. Pertahankan `enter`, gerak terakhir, Shift, tekan, pengulangan, lepas, akhir Shift, gerak terakhir, dan `leave` dalam urutan itu.
-- [ ] Jalankan `swift test --filter FrameTests` dan konfirmasi perilaku belum tersedia.
-- [ ] Tentukan ID pesan tetap, urutan byte jaringan, dan batas nilai setiap kolom. Tolak jenis tak dikenal dan panjang yang salah. Gabungkan hanya gerak absolut berurutan sebelum nomor pesan dialokasikan.
-- [ ] Uji 10.000 gerakan berurutan menyisakan satu posisi. Setelah 64 pesan yang tidak bisa digabung, pastikan `XCTAssertThrowsError(try queue.offer(nextClick))`. Kesalahan memicu pemulihan, tanpa membuang hanya satu sisi klik.
-- [ ] Jalankan `swift test --filter FrameTests` sampai semua lulus.
+- [ ] Write `testFrameRoundTrip` with `XCTAssertEqual(frame.encode().count, 16)` and `XCTAssertEqual(try InputFrame(decoding: frame.encode()), frame)` for each message type, including negative scrolling.
+- [ ] Write `testMoveClickMove`. Enqueue move 1, move 2, down, move 3, move 4, up. Expect move 2, down, move 4, up.
+- [ ] Write `testKeyboardBoundaries`. Preserve `enter`, last move, Shift down, key down, repeat, key up, Shift up, last move, and `leave` in that order.
+- [ ] Run `swift test --filter FrameTests` and confirm the behavior is missing.
+- [ ] Define stable message IDs, network byte order, and value limits for each field. Reject unknown types and incorrect lengths. Combine only consecutive absolute moves before assigning message numbers.
+- [ ] Verify that 10,000 consecutive moves leave one position. After 64 messages that cannot merge, verify `XCTAssertThrowsError(try queue.offer(nextClick))`. Trigger recovery on error so a click never loses just its press or its release.
+- [ ] Run `swift test --filter FrameTests` until all tests pass.
 - [ ] Commit `feat: bound mouse traffic while preserving button order`.
 
-## Task 3. Persetujuan, enkripsi, dan batas waktu
+## Task 3. Consent, encryption, and timeouts
 
-**Berkas baru** · `Core/Pairing.swift`, `Core/Session.swift`, `Tests/SessionTests.swift`.
+**New files** · `Core/Pairing.swift`, `Core/Session.swift`, `Tests/SessionTests.swift`.
 
-**Kontrak** · `Pairing(role: Role)` menghasilkan komitmen dan kunci publik. `finish(peerKey: Data, commitment: Data) throws -> Channel` menghasilkan kode, `seal(_ frame: InputFrame) throws -> Data`, dan `open(_ data: Data) throws -> InputFrame`. `Session.handle(_ event: SessionEvent, now: Duration) -> [Effect]` menentukan tindakan yang diizinkan. Gunakan jam monoton yang bisa diganti dengan jam simulasi selama pengujian.
+**Contract** · `Pairing(role: Role)` produces a commitment and public key. `finish(peerKey: Data, commitment: Data) throws -> Channel` provides a code, `seal(_ frame: InputFrame) throws -> Data`, and `open(_ data: Data) throws -> InputFrame`. `Session.handle(_ event: SessionEvent, now: Duration) -> [Effect]` determines allowed actions. Use a monotonic clock that tests can replace with a simulated clock.
 
-- [ ] Buat dua pasangan uji. Periksa `XCTAssertEqual(a.code, b.code)`, `XCTAssertEqual(a.code.count, 6)`, dan `XCTAssertEqual(record.count, 32)`. Uji penolakan komitmen salah, data berubah, pengulangan, arah terbalik, dan pesan sesi lama.
-- [ ] Jalankan `swift test --filter SessionTests` dan pastikan jalur persetujuan belum tersedia.
-- [ ] Implementasikan pertukaran dan autentikasi dari spesifikasi dengan CryptoKit. Bedakan peran serta arah dalam konteks derivasi. Urutan protokol harus memaksa kedua komitmen diterima sebelum kunci dibuka. Putuskan koneksi pada kesalahan validasi.
-- [ ] Tambahkan `testConsentRequiredOnBothSides`. Pastikan `XCTAssertFalse(session.allowsInput)` setelah satu persetujuan, setelah penolakan, dan pada detik ke-90 bila belum lengkap. Dua persetujuan harus berasal dari peran berbeda di sesi yang sama. Uji juga persetujuan ganda dari satu peran.
-- [ ] Tolak data keyboard sebelum persetujuan, di luar kendali B, dan dari peran yang salah. Uji waktu dengan jam simulasi. Setiap 500 ms kirim ping. Abaikan balasan duplikat. Setelah 2 detik tanpa balasan yang cocok, hasilkan satu efek pemulihan. Ulangi pembatalan dan pastikan tidak ada efek kedua.
-- [ ] Jalankan `swift test --filter SessionTests`. Tinjau cakupan autentikasi, masa hidup kunci, dan pemisahan sesi sebelum menghubungkan input nyata.
+- [ ] Create two test peers. Check `XCTAssertEqual(a.code, b.code)`, `XCTAssertEqual(a.code.count, 6)`, and `XCTAssertEqual(record.count, 32)`. Test rejection of incorrect commitments, modified data, replays, reversed direction, and old session messages.
+- [ ] Run `swift test --filter SessionTests` and confirm the consent path is missing.
+- [ ] Implement the exchange and authentication from the specification with CryptoKit. Distinguish roles and directions in the derivation context. Require receipt of both commitments before revealing public keys. Disconnect on validation errors.
+- [ ] Add `testConsentRequiredOnBothSides`. Verify `XCTAssertFalse(session.allowsInput)` after one approval, after rejection, and at 90 seconds if approval is incomplete. Require two different roles in the same session. Also test duplicate approval from one role.
+- [ ] Reject keyboard data before approval, outside B’s control period, and from the wrong role. Test timing with a simulated clock. Ping every 500 ms. Ignore duplicate replies. After 2 seconds without a matching reply, emit one recovery effect. Cancel again and verify there is no second effect.
+- [ ] Run `swift test --filter SessionTests`. Review authentication coverage, key lifetime, and session isolation before connecting real input.
 - [ ] Commit `feat: gate encrypted sessions on consent from both Macs`.
 
-## Task 4. Penemuan Mac dan pengiriman di LAN
+## Task 4. Discover Macs and send input over the LAN
 
-**Berkas baru** · `Core/Discovery.swift`, `Core/PeerLink.swift`, `Tests/PeerLinkTests.swift`.
+**New files** · `Core/Discovery.swift`, `Core/PeerLink.swift`, `Tests/PeerLinkTests.swift`.
 
-**Kontrak** · `Discovery.start(_ role: Role)` dan `stop()` mengelola Bonjour. `PeerLink.start(_ connection: NWConnection)`, `send(_ frame: InputFrame) throws`, dan `cancel()` menghubungkan satu koneksi ke satu sesi. Callback hanya berlaku untuk identitas sesi yang membuatnya.
+**Contract** · `Discovery.start(_ role: Role)` and `stop()` manage Bonjour. `PeerLink.start(_ connection: NWConnection)`, `send(_ frame: InputFrame) throws`, and `cancel()` bind one connection to one session. Callbacks apply only to the session that created them.
 
-- [ ] Tulis `testSameNameDifferentEndpoints` dengan `XCTAssertEqual(peers.count, 2)` untuk dua endpoint bernama sama. Uji hilangnya satu endpoint dan penolakan koneksi kedua selama berpasangan.
-- [ ] Uji pembaca rekaman terenkripsi dengan potongan 7, 25, dan 64 byte. Setelah ketiganya, `XCTAssertEqual(records.count, 3)`. Koneksi tutup di tengah rekaman harus berakhir bersih.
-- [ ] Jalankan `swift test --filter PeerLinkTests` dan pastikan tes gagal karena jalur data belum tersedia.
-- [ ] Gunakan `NWBrowser` dan `NWListener` untuk `_mouselane._tcp` di `local.`, `acceptLocalOnly` pada penerima, dan TCP `noDelay` di kedua ujung. Hentikan iklan ketika tersambung. Proses pembacaan, enkripsi, dan perubahan sesi secara berurutan di luar thread antarmuka.
-- [ ] Kirim segera bila jalur kosong. Izinkan satu operasi kirim aktif. Kirim pesan berikutnya ketika operasi lokal selesai tanpa menunggu balasan pasangan. Batalkan saat antrean meluap atau koneksi gagal. Dalam `testStaleCallback`, ganti sesi, lalu kirim callback lama dan periksa `XCTAssertFalse(newSession.allowsInput)`.
-- [ ] Uji `testFirstMoveDoesNotWaitForTimer` dengan jam simulasi yang tidak berjalan. Panggilan kirim pertama harus terjadi langsung. Tahan penyelesaian operasi, kirim 1.000 posisi, lalu lepaskan. Harapkan hanya posisi pertama dan terakhir. Di penerima, autentikasi setiap rekaman sebelum menggabungkan posisi berturut-turut dalam satu pembacaan. Ulangi tes urutan gerak, klik, dan ketikan dari tahap 2.
-- [ ] Jalankan dua endpoint loopback dalam `testApprovedLoopback`. Tolak input sebelum persetujuan dalam satu sesi. Buka sesi baru, setujui di kedua ujung, lalu kirim masing-masing 1.000 pasang tekan/lepas untuk mouse dan keyboard secara bertahap dan periksa urutannya. Catat RTT diagnostik serta panjang antrean maksimum tanpa merekam isi input pengguna.
-- [ ] Jalankan `swift test --filter PeerLinkTests` dan verifikasi penutupan kedua endpoint tanpa timer tersisa.
+- [ ] Write `testSameNameDifferentEndpoints` with `XCTAssertEqual(peers.count, 2)` for two endpoints with the same name. Test one endpoint disappearing and rejection of a second connection while pairing.
+- [ ] Test the encrypted record reader with 7-, 25-, and 64-byte chunks. After all three, confirm `XCTAssertEqual(records.count, 3)`. A connection closing mid-record must end cleanly.
+- [ ] Run `swift test --filter PeerLinkTests` and confirm missing transport causes the failure.
+- [ ] Use `NWBrowser` and `NWListener` for `_mouselane._tcp` in `local.`, `acceptLocalOnly` on the receiver, and TCP `noDelay` at both ends. Stop advertising once connected. Serialize reads, encryption, and session changes off the UI thread.
+- [ ] Send immediately when idle. Allow one in-flight send. Send the next message when the local operation completes without waiting for the peer to reply. Cancel on overflow or connection failure. In `testStaleCallback`, replace the session, invoke an old callback, and check `XCTAssertFalse(newSession.allowsInput)`.
+- [ ] Run `testFirstMoveDoesNotWaitForTimer` with a frozen clock. The first send must happen immediately. Hold completion, send 1,000 positions, then release. Expect only the first and last positions. On the receiver, authenticate each record before combining consecutive positions within one read. Repeat the motion, click, and typing order tests from task 2.
+- [ ] Run two loopback endpoints in `testApprovedLoopback`. Reject input before approval in one session. Start a new session, approve both ends, then send 1,000 press/release pairs each for mouse and keyboard in batches and check order. Record diagnostic RTT and peak queue length without capturing user input.
+- [ ] Run `swift test --filter PeerLinkTests` and verify both endpoints close with no remaining timers.
 - [ ] Commit `feat: discover a local Mac and carry authenticated events`.
 
-## Task 5. Menu bar dan izin macOS
+## Task 5. Menu bar and macOS permissions
 
-**Berkas baru** · `App/MouseLaneApp.swift`, `App/SetupWindow.swift`, `App/Permissions.swift`, `Core/SetupState.swift`, `Resources/Info.plist`, `Tests/SetupStateTests.swift`. Tambahkan target aplikasi di `Package.swift`.
+**New files** · `App/MouseLaneApp.swift`, `App/SetupWindow.swift`, `App/Permissions.swift`, `Core/SetupState.swift`, `Resources/Info.plist`, `Tests/SetupStateTests.swift`. Add the app target in `Package.swift`.
 
-**Kontrak** · `SetupState.apply(_ action: SetupAction) -> [SetupEffect]` mengubah pilihan peran, izin, penemuan, dan persetujuan menjadi tindakan. `Permissions.check(_ role: Role) -> PermissionState` memeriksa izin tanpa membuka dialog otomatis.
+**Contract** · `SetupState.apply(_ action: SetupAction) -> [SetupEffect]` turns role selection, permissions, discovery, and consent into actions. `Permissions.check(_ role: Role) -> PermissionState` checks permissions without automatically opening dialogs.
 
-- [ ] Buat `testIdleByDefault`, `testDeniedAccess`, dan `testNoPeerAfterTenSeconds`. Pastikan awalnya `XCTAssertFalse(state.isSharing)`, izin ditolak tetap lokal, dan pencarian kosong memunculkan **Coba lagi** serta **Batal** pada detik ke-10.
-- [ ] Jalankan `swift test --filter SetupStateTests` untuk melihat kegagalan awal.
-- [ ] Buat jendela pemilihan peran, daftar Mac, serta konfirmasi kode. Pilih **Bagikan mouse dan keyboard** atau **Terima mouse dan keyboard**. Di kedua layar, sebutkan pasangan dan akses kedua perangkat sebelum persetujuan. Di **Posisi Mac B**, tampilkan A di tengah dan B yang dapat digeser ke empat sisi. Sediakan juga pilihan berlabel **Kiri**, **Kanan**, **Atas**, dan **Bawah**. Simpan sisi dan gunakan kanan sebagai nilai awal. Uji semua pilihan lewat drag dan keyboard, termasuk saat membuka ulang aplikasi.
-- [ ] Uji `testChangeSideWhileLocal`. Saat kursor di A, terapkan sisi baru tanpa koneksi ulang. Saat di B, minta pengguna kembali ke A dahulu. Pastikan sisi sebelumnya tidak lagi meneruskan input.
-- [ ] Tampilkan Mac tujuan untuk mouse dan keyboard, **Posisi Mac B**, **Putuskan**, dan **Keluar** di menu bar. Gunakan `LSUIElement`, `NSLocalNetworkUsageDescription`, dan `NSBonjourServices` di plist. Muat kedua ikon dari `Resources/MenuBar/` sekali sebagai template 18 pt. Uji `ConnectedTemplate` hanya muncul setelah persetujuan lengkap, `DisconnectedTemplate` kembali setelah pemulihan, dan perpindahan kursor tidak memperbarui ikon.
-- [ ] Periksa Accessibility dan izin jaringan sesuai peran. Tawarkan cara membuka pengaturan terkait jika akses ditolak. Uji kebutuhan Input Monitoring sebelum meminta izin tambahan. Gunakan perangkat input simulasi sampai tahap 6.
-- [ ] Uji dua Mac lebih awal dengan input simulasi selama 60 detik pada 125 Hz, lalu 1.000 Hz. Catat p50, p95, p99, dan maksimum untuk RTT, waktu antre, serta pemrosesan tiap ujung. Gunakan jam monoton lokal per proses dan penghitung agregat. Jangan kurangi stempel waktu mentah dari dua Mac. Perbaiki penumpukan pesan sebelum mengaktifkan mouse dan keyboard fisik.
-- [ ] Jalankan `swift test --filter SetupStateTests`, `plutil -lint Resources/Info.plist`, dan `swift build`. Periksa tombol, fokus keyboard, mode terang dan gelap, teks nama panjang, dan pembatalan di setiap tahap.
+- [ ] Create `testIdleByDefault`, `testDeniedAccess`, and `testNoPeerAfterTenSeconds`. Verify `XCTAssertFalse(state.isSharing)` at startup, local control on denial, and **Try Again** and **Cancel** after 10 seconds with no results.
+- [ ] Run `swift test --filter SetupStateTests` to observe the initial failure.
+- [ ] Build the role picker, Mac list, and code confirmation windows. Offer **Share Mouse and Keyboard** and **Receive Mouse and Keyboard**. Identify the other Mac and explain access to both devices on both screens before approval. In **Mac B Position**, center A and let users drag B to any of four sides. Also offer **Left**, **Right**, **Above**, and **Below**. Save the side and default to right. Test every option by drag and keyboard, including after relaunch.
+- [ ] Run `testChangeSideWhileLocal`. While on A, apply a new side without reconnecting. While on B, ask the user to return to A first. Check that the old edge stops forwarding input.
+- [ ] Show the destination Mac for mouse and keyboard, **Mac B Position**, **Disconnect**, and **Quit** in the menu bar. Use `LSUIElement`, `NSLocalNetworkUsageDescription`, and `NSBonjourServices` in the plist. Load both icons from `Resources/MenuBar/` once as 18 pt templates. Verify that `ConnectedTemplate` appears only after full consent, `DisconnectedTemplate` returns after recovery, and pointer crossings leave the icon unchanged.
+- [ ] Check Accessibility and network access by role. Offer to open the relevant settings if access is denied. Test whether Input Monitoring is required before requesting extra access. Use simulated input until task 6.
+- [ ] Run an early test on two Macs with simulated input for 60 seconds at 125 Hz, then 1,000 Hz. Record p50, p95, p99, and maximum for RTT, queue time, and processing at each end. Use per-process monotonic clocks and aggregate counters. Avoid subtracting raw timestamps from different Macs. Resolve backlogs before enabling physical input.
+- [ ] Run `swift test --filter SetupStateTests`, `plutil -lint Resources/Info.plist`, and `swift build`. Check buttons, keyboard focus, light and dark modes, long names, and cancellation at every stage.
 - [ ] Commit `feat: add the menu bar setup and permission flow`.
 
-## Task 6. Kendali nyata dan pemulihan lokal
+## Task 6. Physical input and local recovery
 
-**Berkas baru** · `Core/InputControl.swift`, `App/InputTap.swift`, `App/InputOutput.swift`, `App/EmergencyStop.swift`, `Tests/InputControlTests.swift`. Hubungkan ke `App/MouseLaneApp.swift`.
+**New files** · `Core/InputControl.swift`, `App/InputTap.swift`, `App/InputOutput.swift`, `App/EmergencyStop.swift`, `Tests/InputControlTests.swift`. Connect them to `App/MouseLaneApp.swift`.
 
-**Kontrak** · `InputControl.capture(_ sample: InputSample) -> InputDecision` menggunakan rute dari tahap 1. `apply(_ frame: InputFrame) throws` memvalidasi kejadian masuk di B. `stop(reason: StopReason)` memulihkan input lokal tanpa menunggu jaringan.
+**Contract** · `InputControl.capture(_ sample: InputSample) -> InputDecision` uses the route from task 1. `apply(_ frame: InputFrame) throws` validates incoming events on B. `stop(reason: StopReason)` restores local input without waiting for the network.
 
-- [ ] Dengan pencatat aksi simulasi, uji klik kiri, kanan, tengah, klik ganda, drag, dan scroll dua sumbu dalam satuan baris dan piksel. Pastikan `XCTAssertEqual(localClicks, 0)` saat B sedang menerima input.
-- [ ] Tulis `testKeyboardFollowsPointer`. Uji ketikan pertama setelah melewati empat sisi, perulangan, Command–S, Shift-klik, modifier kiri dan kanan, serta kembali ke A. Harapkan satu tujuan, tanpa transmisi keyboard selama di A.
-- [ ] Jalankan `swift test --filter InputControlTests` untuk mengonfirmasi jalur kontrol belum tersedia.
-- [ ] Daftarkan **Control–Option–G** secara lokal di kedua Mac saat sesi akan diaktifkan. Bila gagal, batalkan. Aktifkan filter mouse dan keyboard di A hanya setelah kedua pihak setuju. Pertahankan kode tombol virtual, modifier, dan pengulangan saat di B. Tangani pintasan darurat sebelum penerusan. Hindari I/O sinkron di callback. Selama kendali B, sembunyikan kursor A dan cegah aplikasi lokal menerima input yang sama.
-- [ ] Gunakan posisi absolut terakhir di B sebelum klik. Catat tombol virtual yang ditekan, terapkan drag sesuai tombol, dan abaikan input di luar status kendali yang sah. Tampilkan kembali kursor di A ketika melewati sisi balik. Pertahankan koneksi selama kedua Mac masih menyetujui sesi.
-- [ ] Kaitkan putus koneksi, penghentian aplikasi, tidur, kunci layar, pencabutan izin, perubahan layar, input yang dilindungi, dan filter yang dinonaktifkan ke pemulihan yang sama. Lepaskan tombol virtual, tampilkan kursor A, hentikan filter dan timer, lalu buang antrean dan kunci.
-- [ ] Uji setiap penyebab tersebut di tengah drag dan saat menahan tombol keyboard. Untuk satu tombol aktif, cek pelepasan tunggal. Setelah dua panggilan `stop`, periksa `XCTAssertEqual(releases, 1)`, `XCTAssertTrue(cursorVisible)`, dan `XCTAssertTrue(pending.isEmpty)`. Uji pintasan gagal didaftarkan sebelum sesi.
-- [ ] Jalankan `swift test` dan `swift build -c release`. Kedua perintah harus berhasil sebelum uji mouse dan keyboard fisik.
+- [ ] Use a simulated action recorder to test left, right, and middle clicks, double-clicks, dragging, and two-axis scrolling in lines and pixels. Verify `XCTAssertEqual(localClicks, 0)` while B receives input.
+- [ ] Write `testKeyboardFollowsPointer`. Test the first key after crossing all four sides, repeats, Command–S, Shift-click, left and right modifiers, and returning to A. Expect one destination and no keyboard transmission while on A.
+- [ ] Run `swift test --filter InputControlTests` to confirm the control path is missing.
+- [ ] Register **Control–Option–G** locally on both Macs as the session activates. Cancel if registration fails. Enable mouse and keyboard filters on A only after both peers approve. Preserve virtual key codes, modifiers, and repeats on B. Handle the emergency shortcut before forwarding. Keep synchronous I/O out of the callback. While controlling B, hide A’s pointer and prevent local apps from receiving the same input.
+- [ ] Apply the latest absolute position on B before each click. Track held virtual controls, use the correct button for drags, and ignore input outside the authorized control state. Restore A’s pointer on the return crossing. Keep the connection while both Macs consent.
+- [ ] Use the same recovery path for disconnects, app termination, sleep, screen lock, permission revocation, display changes, protected input, and disabled filters. Release virtual controls, show A’s pointer, stop filters and timers, and discard queues and keys.
+- [ ] Test each cause during a drag and while holding a key. For one held control, verify exactly one release. After two calls to `stop`, check `XCTAssertEqual(releases, 1)`, `XCTAssertTrue(cursorVisible)`, and `XCTAssertTrue(pending.isEmpty)`. Test shortcut registration failure before a session.
+- [ ] Run `swift test` and `swift build -c release`. Both commands must succeed before physical mouse and keyboard testing.
 - [ ] Commit `feat: route mouse input with fail-safe local recovery`.
 
-## Task 7. Pengemasan satu aplikasi
+## Task 7. Package one app
 
-**Berkas baru** · `Scripts/package.sh`, `Scripts/check-package.sh`, `docs/installation.md`. Perbarui `README.md` dan `Resources/Info.plist`.
+**New files** · `Scripts/package.sh`, `Scripts/check-package.sh`, `docs/installation.md`. Update `README.md` and `Resources/Info.plist`.
 
-**Kontrak** · `Scripts/package.sh internal` menghasilkan `dist/MouseLane.app` dan `dist/MouseLane-internal.dmg`. Mode `release` menghasilkan `dist/MouseLane.dmg` dengan identitas distribusi. Paket berisi satu aplikasi dan tautan Applications.
+**Contract** · `Scripts/package.sh internal` produces `dist/MouseLane.app` and `dist/MouseLane-internal.dmg`. The `release` mode produces `dist/MouseLane.dmg` with a distribution identity. The image contains one app and an Applications link.
 
-- [ ] Buat pemeriksaan paket. Pada direktori kosong, `Scripts/check-package.sh internal` harus keluar dengan kode gagal dan menjelaskan berkas yang hilang.
-- [ ] Bangun Release untuk arm64 dan x86_64 dengan target macOS 13. Gabungkan executable, salin plist, lalu siapkan bundle untuk ditandatangani. Pisahkan hasil uji internal dari distribusi.
-- [ ] Sebelum penandatanganan, salin `Resources/MouseLane.icns` dan keempat PNG dari `Resources/MenuBar/` ke `Contents/Resources/`. Setel `CFBundleIconFile` ke `MouseLane.icns`. Periksa sepuluh ukuran dengan `iconutil` dan pastikan ikon aplikasi serta kedua status menu terbaca pada kedua tema. Jangan kemas gambar dalam `docs/brand/`.
-- [ ] Tanda tangani bundle dan buat DMG setelah seluruh aset disalin.
-- [ ] Jalankan `Scripts/package.sh internal` dan `Scripts/check-package.sh internal`. Verifikasi `lipo -archs dist/MouseLane.app/Contents/MacOS/MouseLane` memuat kedua arsitektur, `codesign --verify --strict dist/MouseLane.app` berhasil, dan `hdiutil verify dist/MouseLane-internal.dmg` berhasil.
-- [ ] Ukur bundle terpasang dengan `du -sk dist/MouseLane.app`. Target P1 maksimal 10.240 KiB. Ulangi pada paket distribusi akhir. Uji salin ke Applications dan buka pada dua Mac tanpa perintah Terminal oleh pengguna.
-- [ ] Dokumentasikan pemasangan, izin, pemilihan peran, kode, posisi, pemulihan, serta penghapusan aplikasi. Tandai kemampuan yang belum lulus pengujian.
+- [ ] Create a package check. In an empty directory, `Scripts/check-package.sh internal` must exit with a failure code and identify missing files.
+- [ ] Build Release for arm64 and x86_64 targeting macOS 13. Combine the executables, copy the plist, and prepare the bundle for signing. Keep internal test and distribution output separate.
+- [ ] Before signing, copy `Resources/MouseLane.icns` and all four PNGs from `Resources/MenuBar/` to `Contents/Resources/`. Set `CFBundleIconFile` to `MouseLane.icns`. Check ten representations with `iconutil` and verify the app icon and both menu states are legible in both themes. Exclude artwork from `docs/brand/`.
+- [ ] Sign the bundle and create the DMG after copying all assets.
+- [ ] Run `Scripts/package.sh internal` and `Scripts/check-package.sh internal`. Verify `lipo -archs dist/MouseLane.app/Contents/MacOS/MouseLane` lists both architectures, `codesign --verify --strict dist/MouseLane.app` succeeds, and `hdiutil verify dist/MouseLane-internal.dmg` succeeds.
+- [ ] Measure the installed bundle with `du -sk dist/MouseLane.app`. P1 allows at most 10,240 KiB. Repeat on the final distribution package. Test copying to Applications and launching on two Macs without requiring users to run Terminal commands.
+- [ ] Document installation, permissions, role selection, codes, placement, recovery, and removal. Flag features that have yet to pass testing.
 - [ ] Commit `build: package a universal MouseLane app for both Macs`.
 
-## Task 8. Pembuktian pada dua Mac dan kesiapan distribusi
+## Task 8. Verify on two Macs and assess distribution readiness
 
-**Berkas baru** · `docs/testing/two-mac.md`, `docs/testing/results-v0.3.md`. Perbarui `README.md` dan skrip pengemasan dengan pemeriksaan distribusi.
+**New files** · `docs/testing/two-mac.md`, `docs/testing/results-v0.3.md`. Update `README.md` and the packaging scripts with distribution checks.
 
-**Kontrak** · Catat versi build, konfigurasi kedua Mac, skenario, jumlah sampel, nilai aktual, target, hasil, dan tautan ke bukti yang aman dibagikan. Gunakan **belum diuji** untuk kolom tanpa pengukuran.
+**Contract** · Record the build version, both Mac configurations, scenario, sample count, measured value, target, outcome, and a link to evidence safe to share. Use **untested** where measurements are missing.
 
-- [ ] Tulis matriks G1–G12 dan P1–P8 sebelum uji. Awalnya seluruh baris berstatus belum diuji. Jalankan `swift test -c release` dan pastikan semua tes lulus.
-- [ ] Uji pemasangan dan penemuan tanpa internet, nama perangkat kembar, jaringan tamu terisolasi, izin ditolak dan dicabut, kode ditolak, serta peran ditukar. Ulangi pada keempat sisi dengan dua skala layar berbeda. Periksa apakah Dock, menu bar, dan sudut aktif mengganggu perpindahan di atas dan bawah.
-- [ ] Ukur P2 dan P3 pada tiap Mac. Gunakan `vmmap -summary <pid>` untuk physical footprint dan Instruments untuk rata-rata CPU selama 5 menit diam serta 60 detik bergerak pada 125 Hz. Catat uji beban 1.000 Hz secara terpisah.
-- [ ] Ukur P4 dengan kamera minimal 240 fps. Gunakan sedikitnya 1.000 sampel gerak dan 1.000 sampel klik, serta 1.000 sampel ketikan per kondisi. Laporkan p50, p95, p99, dan maksimum secara terpisah untuk perangkat langsung, Ethernet, Wi-Fi stabil, dan Wi-Fi padat. Pada jaringan acuan, selisih terhadap mouse lokal harus ≤ 1/120 detik untuk p95 dan ≤ 1/60 detik untuk p99. Uji ulang bila tingkat ketelitian kamera tidak mencukupi.
-- [ ] Jalankan P5 dengan 100 perjalanan bolak-balik per sisi dan 1.000 pasang tekan/lepas per perangkat. Uji ketikan pertama setelah menyeberang, pintasan lokal dan jarak jauh, serta tata letak berbeda. Pastikan tidak ada riwayat ketikan di log. Putuskan jaringan masing-masing 10 kali saat drag dan saat menahan modifier untuk P6. Catat waktu pulih terburuk pada masing-masing Mac. Uji juga tidur, kunci layar, konflik pintasan, dan perubahan konfigurasi monitor.
-- [ ] Uji P7 selama 10 menit gerak kontinu per kondisi. Catat jeda maksimum dan proporsi frame layar B tanpa perubahan posisi. Gagal pada jaringan acuan jika ada jeda lebih dari 3 interval refresh atau proporsi naik lebih dari 0,1 poin persentase terhadap mouse lokal. Ulangi saat ada beban jaringan dan periksa apakah ada gerakan usang atau klik tertunda setelah sesi ditutup.
-- [ ] Ukur P8 dari rekaman kedua layar selama P5. Pisahkan 4 sisi × 2 arah. Laporkan p95 dan maksimum. Gagal bila p95 dari kelompok mana pun melebihi satu interval refresh layar yang lebih lambat ditambah 1/120 detik. Periksa juga perpindahan pertama setelah 60 detik tanpa gerakan.
-- [ ] Untuk distribusi langsung, siapkan Developer ID Application, Hardened Runtime, notarisasi, dan tiket yang dilekatkan ke DMG. Mode `release` harus berhenti jika identitas distribusi tidak tersedia. Simpan kredensial di luar repo.
-- [ ] Jalankan `Scripts/package.sh release`, `Scripts/check-package.sh release`, `xcrun stapler validate dist/MouseLane.dmg`, dan `spctl --assess --type execute --verbose /Applications/MouseLane.app` pada salinan dari DMG. Ulangi uji peluncuran pada Mac kedua. Jangan menandai rilis publik siap sebelum seluruh kriteria terpenuhi.
+- [ ] Write the G1–G12 and P1–P8 matrix before testing. Mark every row untested initially. Run `swift test -c release` and confirm all tests pass.
+- [ ] Test offline installation and discovery, duplicate device names, isolated guest networks, denied and revoked permissions, rejected codes, and swapped roles. Repeat on all four sides with two different display scales. Check whether the Dock, menu bar, and Hot Corners interfere with top and bottom crossings.
+- [ ] Measure P2 and P3 on each Mac. Use `vmmap -summary <pid>` for physical footprint and Instruments for average CPU over 5 idle minutes and 60 seconds of movement at 125 Hz. Record the 1,000 Hz load test separately.
+- [ ] Measure P4 with a camera at 240 fps or higher. Take at least 1,000 samples each of motion, clicks, and typing per condition. Report p50, p95, p99, and maximum separately for direct input, Ethernet, stable Wi-Fi, and congested Wi-Fi. On the baseline network, differences from local input must be ≤ 1/120 second for p95 and ≤ 1/60 second for p99. Repeat if camera precision is insufficient.
+- [ ] Run P5 with 100 round trips per side and 1,000 press/release pairs per device. Test the first key after crossing, local and remote shortcuts, and different layouts. Verify logs contain no typing history. For P6, disconnect the network 10 times mid-drag and 10 times with a modifier held. Record each Mac’s worst recovery time. Also test sleep, screen lock, shortcut conflicts, and monitor configuration changes.
+- [ ] Run P7 for 10 minutes of continuous motion per condition. Record the maximum gap and fraction of B’s display frames with unchanged position. Fail on the baseline network if a gap exceeds 3 refresh intervals or the fraction rises more than 0.1 percentage points over a local mouse. Repeat under network load and check for stale movement or delayed clicks after session closure.
+- [ ] Measure P8 from footage of both screens during P5. Separate 4 sides × 2 directions. Report p95 and maximum. Fail if any group’s p95 exceeds one refresh interval of the slower display plus 1/120 second. Also check the first crossing after 60 seconds without movement.
+- [ ] For direct distribution, prepare Developer ID Application, Hardened Runtime, notarization, and a ticket stapled to the DMG. The `release` mode must stop if the distribution identity is unavailable. Keep credentials outside the repository.
+- [ ] Run `Scripts/package.sh release`, `Scripts/check-package.sh release`, and `xcrun stapler validate dist/MouseLane.dmg`. On the copy installed from the DMG, run `spctl --assess --type execute --verbose /Applications/MouseLane.app`. Repeat the launch test on the second Mac. Mark the public release ready only once all criteria pass.
 - [ ] Commit `test: document two-Mac acceptance results and distribution checks`.
 
-## Titik keputusan
+## Decision points
 
-Setelah tahap 4, periksa keamanan sesi. Setelah tahap 5, tinjau hasil jaringan di dua Mac sebelum mengaktifkan kendali nyata. Jika ada lonjakan latensi, ukur waktu antre, waktu aplikasi, dan RTT secara terpisah. Bila pengiriman ulang TCP terbukti menahan gerak, bandingkan dengan prototipe datagram terautentikasi khusus posisi. Pertahankan jalur terurut untuk tombol mouse, keyboard, dan scroll. Uji urutan posisi terhadap klik saat paket terlambat, hilang, atau tiba tidak berurutan.
+After task 4, review session security. After task 5, review two-Mac network results before enabling physical input. If latency spikes, measure queue time, app processing time, and RTT separately. If TCP retransmission demonstrably delays movement, compare against a prototype using authenticated datagrams for positions only. Keep mouse buttons, keyboard input, and scrolling on the ordered path. Test the order of positions and clicks with late, lost, and out-of-order packets.
 
-Sesudah tahap 8, laporkan kondisi jaringan yang memenuhi seluruh target beserta keterbatasannya. Jika P4, P7, atau P8 gagal pada kondisi acuan, perbaiki dan ukur ulang sebelum rilis. Setiap perubahan transport harus lulus kembali uji persetujuan, ketepatan klik dan ketikan, dan pemulihan.
+After task 8, report which network conditions meet all targets and document any limitations. If P4, P7, or P8 fails under baseline conditions, correct the issue and measure again before release. Every transport change must pass consent, click and typing accuracy, and recovery tests again.
