@@ -1,20 +1,20 @@
 # Memasang MouseLane di dua Mac
 
-[Unduh MouseLane 0.4.16](https://github.com/alhamsya/mouselane/releases/download/v0.4.16/MouseLane-v0.4.16-universal.dmg) · [Semua rilis](https://github.com/alhamsya/mouselane/releases)
+[Unduh MouseLane 0.4.20](https://github.com/alhamsya/mouselane/releases/download/v0.4.20/MouseLane-v0.4.20-universal.dmg) · [Semua rilis](https://github.com/alhamsya/mouselane/releases)
 
 Gunakan dua Mac dengan macOS 13 atau lebih baru, terhubung melalui Wi-Fi atau Ethernet di jaringan lokal yang sama. Pasang DMG Universal yang sama di kedua Mac. Paket ini mendukung Apple silicon (`arm64`) dan Intel (`x86_64`). Antarmuka MouseLane berbahasa Inggris. Nama pengaturan dan dialog sistem mengikuti bahasa macOS. Pengujian otomatis mencakup versi Apple silicon dan versi Intel melalui Rosetta di Mac dengan Apple silicon. Performa jaringan, izin pada tiap versi macOS, serta kendali fisik pada dua Mac masih perlu diuji.
 
-Jika memperbarui dari versi lama, pasang 0.4.16 di **kedua Mac** untuk mengaktifkan pengiriman awal posisi yang mengantre. MouseLane tetap bisa menggunakan TCP jika salah satu Mac belum mendukung fitur ini atau UDP tidak tersedia.
+Untuk mencoba **Check Connection…** pada sesi yang sudah berjalan dengan versi lama, perbarui satu Mac dulu lalu sambungkan kembali. Tombol tersedia di Mac yang sudah menggunakan 0.4.20. Pasang versi yang sama di kedua Mac untuk mendapatkan semua fitur di kedua sisi.
 
 ## Verifikasi unduhan
 
 Paket ini memakai tanda tangan lokal ad hoc. Identitas pengembang belum diverifikasi melalui Developer ID dan paket belum dinotarisasi Apple. Karena aplikasi dapat meneruskan ketikan serta mengendalikan Mac lain, gunakan hanya jika kamu mempercayai sumber dan perangkat pasangannya.
 
-1. Unduh [DMG](https://github.com/alhamsya/mouselane/releases/download/v0.4.16/MouseLane-v0.4.16-universal.dmg) dan [berkas SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.16/MouseLane-v0.4.16-universal.dmg.sha256) dari akun **alhamsya** di GitHub. Simpan di folder Unduhan dengan nama asli.
+1. Unduh [DMG](https://github.com/alhamsya/mouselane/releases/download/v0.4.20/MouseLane-v0.4.20-universal.dmg) dan [berkas SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.20/MouseLane-v0.4.20-universal.dmg.sha256) dari akun **alhamsya** di GitHub. Simpan di folder Unduhan dengan nama asli.
 2. Untuk memeriksa kesesuaian berkas, buka Terminal dan jalankan perintah berikut.
 
    ```sh
-   cd ~/Downloads && shasum -a 256 -c MouseLane-v0.4.16-universal.dmg.sha256
+   cd ~/Downloads && shasum -a 256 -c MouseLane-v0.4.20-universal.dmg.sha256
    ```
 
 3. Hasil yang sesuai berakhir dengan **OK**. Jika pemeriksaan gagal, hentikan pemasangan. Nilai SHA-256 memeriksa kecocokan berkas dengan rilis, tanpa menjamin keamanan aplikasi.
@@ -22,13 +22,13 @@ Paket ini memakai tanda tangan lokal ad hoc. Identitas pengembang belum diverifi
 ## Memasang dan membuka
 
 1. Jika kamu memperbarui MouseLane, pilih **Disconnect** lalu **Quit MouseLane**. Pilihan posisi Mac B yang tersimpan tetap berlaku. Unduh DMG di kedua Mac atau salin berkas yang sudah diperiksa melalui AirDrop atau USB.
-2. Di masing-masing Mac, buka **MouseLane-v0.4.16-universal.dmg** lalu seret **MouseLane** ke **Applications**. Keluarkan disk penginstal dan buka salinan dari **Applications**. Pastikan versi **0.4.16** muncul di judul jendela pada kedua Mac. Kamu juga bisa memilih **About MouseLane** dari menu aplikasi atau ikon menu bar.
+2. Di masing-masing Mac, buka **MouseLane-v0.4.20-universal.dmg** lalu seret **MouseLane** ke **Applications**. Keluarkan disk penginstal dan buka salinan dari **Applications**. Pastikan versi **0.4.20** muncul di judul jendela pada kedua Mac. Kamu juga bisa memilih **About MouseLane** dari menu aplikasi atau ikon menu bar.
 3. Jika macOS tidak dapat memverifikasi pengembang, baca [panduan keamanan Apple](https://support.apple.com/id-id/102445). Hanya jika kamu yakin dengan sumbernya dan memahami risikonya, gunakan **System Settings → Privacy & Security → Open Anyway** untuk MouseLane bila tersedia. Jangan menonaktifkan Gatekeeper. Jika macOS menyatakan aplikasi rusak atau berbahaya, hentikan pemasangan.
 4. Siapkan trackpad atau mouse lokal di kedua Mac dan mulai dengan dokumen kosong. Tekan **Control–Option–G** untuk langsung memutus sesi.
 
 ## Memeriksa versi
 
-Buka **Finder → Applications → MouseLane**. Periksa apakah judul jendela menampilkan versi **0.4.16**. Saat jendela aktif, klik **MouseLane** di sebelah logo Apple lalu pilih **About MouseLane**. Pilihan yang sama juga tersedia dari ikon MouseLane di menu bar.
+Buka **Finder → Applications → MouseLane**. Periksa apakah judul jendela menampilkan versi **0.4.20**. Saat jendela aktif, klik **MouseLane** di sebelah logo Apple lalu pilih **About MouseLane**. Pilihan yang sama juga tersedia dari ikon MouseLane di menu bar.
 
 Jika judul hanya bertuliskan **MouseLane** dan menu About tidak ada, kamu mungkin membuka salinan lama. Pilih **Quit MouseLane** atau tekan **⌘Q**, keluarkan disk penginstal, lalu buka kembali MouseLane langsung dari **Applications**. Di Finder, pilih aplikasi dan tekan **⌘I** untuk memeriksa versi berkas sebelum membukanya.
 
@@ -36,7 +36,7 @@ Jika judul hanya bertuliskan **MouseLane** dan menu About tidak ada, kamu mungki
 
 1. Pilih **Receive Mouse and Keyboard** di Mac B. Pilih **Share Mouse and Keyboard** di Mac A yang terhubung ke mouse dan keyboard.
 2. Izinkan **Accessibility** agar MouseLane bisa mengatur kendali. Di A, izinkan **Input Monitoring** jika diminta. Kembali ke MouseLane untuk memeriksa ulang izin secara otomatis. Pilih **Check Again** jika layar izin masih terbuka. Jika izin sudah aktif, [periksa salinan aplikasi](#jika-izin-sudah-aktif). Izinkan **Local Network** untuk mencari pasangan. MouseLane tidak memerlukan izin merekam layar. Lihat [panduan Apple tentang pengawasan input](https://support.apple.com/id-id/guide/mac-help/mchl4cedafb6/mac).
-3. Di Mac A, atur **Mac B Position** dengan menyeret gambar B atau memilih **Left**, **Right**, **Above**, atau **Below**. Pilih nama B. Jika belum muncul, cek koneksi, izin jaringan, dan apakah Wi-Fi tamu mengisolasi perangkat. Pilih **Try Again**.
+3. Di Mac A, atur **Mac B Position** dengan menyeret gambar B atau memilih **Left**, **Right**, **Above**, atau **Below**. Di bagian **Connection**, [pilih jalur](#saat-kabel-dan-wi-fi-sama-sama-terhubung) lalu pilih nama B. Jika belum muncul, cek koneksi, izin jaringan, dan apakah Wi-Fi tamu mengisolasi perangkat. Pilih **Try Again**.
 4. Periksa nama pasangan lalu cocokkan sendiri kode enam angka di kedua layar. Kedua Mac bertukar nama tampilan secara terenkripsi untuk konfirmasi. Nama yang sama belum membuktikan identitas pasangan. Hanya pilih **Codes Match** jika kedua kode sama dan kamu setuju berbagi mouse serta keyboard. Pilih **Decline** jika ragu.
 5. Setelah terhubung, buka dokumen uji di kedua Mac. Gerakkan kursor A melewati bagian tengah tepi yang dipilih. Keyboard mengikuti kursor. Pastikan dokumen di B sedang aktif sebelum mengetik. Lewati tepi yang berhadapan untuk kembali. Penempatan jendela dan clipboard tetap terpisah.
 
@@ -44,7 +44,7 @@ Jika judul hanya bertuliskan **MouseLane** dan menu About tidak ada, kamu mungki
 
 Jika sakelar **Accessibility** atau **Input Monitoring** sudah aktif tetapi MouseLane masih meminta izin yang sama, periksa aplikasi yang sedang berjalan di Mac tersebut.
 
-1. Jika layar izin menampilkan **Show This Copy in Finder**, klik tombol itu untuk melihat lokasi aplikasi. Pilih **Quit MouseLane**. Pastikan versi 0.4.16 ada di **Applications**, keluarkan disk penginstal, lalu buka aplikasi dari **Applications**.
+1. Jika layar izin menampilkan **Show This Copy in Finder**, klik tombol itu untuk melihat lokasi aplikasi. Pilih **Quit MouseLane**. Pastikan versi 0.4.20 ada di **Applications**, keluarkan disk penginstal, lalu buka aplikasi dari **Applications**.
 2. Pilih peran Mac itu lagi dan kembali ke MouseLane setelah memeriksa izin. Jika masih tertahan, klik **Check Again**.
 3. Jika MouseLane masih meminta izin yang sama, tutup aplikasi. Di **System Settings → Privacy & Security**, buka bagian izin yang diminta. Jika tersedia, gunakan tombol **−** untuk menghapus entri MouseLane lama dan **+** untuk menambahkan kembali MouseLane yang sudah kamu verifikasi dari **Applications**. Aktifkan izin itu sendiri, lalu buka kembali MouseLane.
 
@@ -60,7 +60,7 @@ MouseLane membaca susunan layar dari macOS. Di **Mac B Position**, **Mac A** men
 - Jika tiga layar lokal berjajar, ada delapan posisi untuk B. Pilih sisi paling kiri atau kanan, atau sisi atas atau bawah salah satu layar. Jika kamu melepas B di batas antara dua layar lokal, B kembali ke posisi semula.
 - Untuk mengubah posisi saat sesi berlangsung, kembalikan kursor ke Mac A dan pilih **Mac B Position…** dari menu bar. Jika monitor dicabut, dipasang, atau ditata ulang di macOS selama sesi, sambungkan kembali dan periksa peta.
 
-Saat kendali berpindah ke B, MouseLane meminta macOS menahan dan menyembunyikan kursor A. Saat kembali ke A, kursor B disembunyikan sampai ada gerakan berikutnya. Trackpad lokal B tetap dapat digunakan. Jika kedua kursor masih bergerak bersama, tekan **Control–Option–G**, pastikan kedua Mac menjalankan v0.4.16, dan catat sisi serta monitor yang digunakan. Jangan mengetik informasi sensitif saat menguji.
+Saat kendali berpindah ke B, MouseLane meminta macOS menahan dan menyembunyikan kursor A. Saat kembali ke A, kursor B disembunyikan sampai ada gerakan berikutnya. Trackpad lokal B tetap dapat digunakan. Jika kedua kursor masih bergerak bersama, tekan **Control–Option–G**, pastikan kedua Mac menjalankan v0.4.20, dan catat sisi serta monitor yang digunakan. Jangan mengetik informasi sensitif saat menguji.
 
 ## Membuka pengaturan
 
@@ -79,7 +79,24 @@ MouseLane memakai [fitur item masuk macOS](https://developer.apple.com/documenta
 
 ## Saat kabel dan Wi-Fi sama-sama terhubung
 
-Sambungkan kabel jaringan sebelum memulai sesi. MouseLane menggunakan jalur yang dipilih macOS. Memasang kabel tidak menjamin sesi beralih ke kabel. Untuk memeriksa jalur, buka [log latensi](#memeriksa-latensi) setelah kedua Mac menyetujui koneksi. Lihat nilai `path` pada catatan terbaru. Nilai `ethernet` menunjukkan sambungan yang dikenali macOS sebagai Ethernet, sedangkan `wifi` menunjukkan Wi-Fi. Nilai `other` atau `unknown` tidak cukup untuk memastikan jalur yang dipakai.
+Di Mac A, pilih **Share Mouse and Keyboard**. Di bagian **Connection**, pilih salah satu mode sebelum memilih nama Mac B.
+
+- **Automatic** mengutamakan kabel saat penerima yang sama ditemukan lewat kabel dan Wi-Fi.
+- **Cable** membatasi pencarian dan koneksi ke jaringan yang dikenali macOS sebagai Ethernet. Kabel harus menyediakan sambungan jaringan antara kedua Mac. Kabel pengisi daya saja tidak cukup.
+- **Wi-Fi** membatasi pencarian dan koneksi ke Wi-Fi.
+
+MouseLane menyimpan pilihan ini. Jika Mac B tidak ditemukan, periksa jalur yang dipilih atau coba **Automatic**. Untuk mengganti mode di tengah sesi, pilih **Disconnect** dan sambungkan ulang.
+
+## Memeriksa sambungan
+
+Klik ikon MouseLane di menu bar. Baris pertama menunjukkan status sesi. Pilih **Check Connection…** untuk memeriksa lagi. Tombol ini juga tersedia di jendela awal dan saat berbagi.
+
+- **No Mac connected** berarti belum ada sesi aktif. Dari layar awal, pemeriksaan mencari penerima MouseLane selama maksimal tiga detik melalui mode yang tersimpan. Jika Mac B terdeteksi, pilih **Share Mouse and Keyboard** di Mac A untuk memulai penyandingan.
+- **Waiting for Mac A** berarti Mac B siap menerima permintaan. Saat **Pairing in progress** atau **Waiting for approval** muncul, cocokkan kode di kedua layar sebelum menyetujui koneksi.
+- **Connected to** diikuti nama Mac pasangan. Saat sesi aktif, pemeriksaan menunggu balasan baru dan menampilkan **Cable** atau **Wi-Fi** jika jalurnya diketahui. Angka **ms round trip** mengukur perjalanan pesan pergi dan pulang. Waktu hingga gerakan kursor tampak di layar belum termasuk.
+- Jika muncul **No reply**, pastikan kedua Mac masih aktif dan periksa jaringan. Pilih **Check Again**. Jika sesi sudah berakhir, sambungkan kembali.
+
+Pilih **Done** untuk menutup hasil pemeriksaan. Sesi yang aktif tetap berjalan. Untuk menyelidiki jeda, [periksa log latensi](#memeriksa-latensi) di masing-masing Mac.
 
 ## Jika kedua Mac menggunakan Tailscale
 
@@ -104,7 +121,7 @@ Saat koneksi gagal, aplikasi menghentikan sesi. Jika koneksi terdiam tanpa melap
 
 ## Memeriksa latensi
 
-1. Gunakan MouseLane 0.4.16 di kedua Mac untuk mendapatkan catatan dari kedua sisi. Setelah koneksi disetujui dan siap digunakan, masing-masing Mac menyimpan ringkasan setiap lima detik.
+1. Gunakan MouseLane 0.4.20 di kedua Mac untuk mendapatkan catatan dari kedua sisi. Setelah koneksi disetujui dan siap digunakan, masing-masing Mac menyimpan ringkasan setiap lima detik.
 2. Saat terasa jeda, catat waktunya dan pilih **MouseLane → Show Latency Log in Finder** di masing-masing Mac. Saat sesi aktif, pilihan ini juga menyimpan pengukuran terbaru. File berada di `~/Library/Logs/MouseLane/latency.jsonl` pada Mac tersebut.
 3. Bandingkan catatan dengan waktu `utc` yang berdekatan. Mac A mencatat umur input saat diterima (`eventAge`) dan waktu tunggu pengiriman (`relayWait`). Mac B mencatat lama penyerahan input ke macOS (`post`). Kedua Mac mencatat waktu bolak-balik pesan (`heartbeat`) dan statistik TCP jika tersedia.
 
