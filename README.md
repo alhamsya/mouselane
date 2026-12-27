@@ -1,49 +1,49 @@
 <h1><img src="docs/brand/MouseLane.svg" width="340" alt="MouseLane"></h1>
 
-**Satu mouse dan satu keyboard untuk dua Mac.** Geser kursor melewati tepi layar dan langsung ketik di Mac sebelah. Masing-masing Mac menjalankan aplikasinya sendiri tanpa streaming layar.
+**Use one mouse and keyboard across two Macs.** Move the pointer past the edge of one screen and start typing on the other Mac. Each Mac runs its own apps. MouseLane sends input over your local network without streaming either screen.
 
-## [Unduh MouseLane 0.4.20 untuk macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.20/MouseLane-v0.4.20-universal.dmg)
+## [Download MouseLane 0.4.20 for macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.20/MouseLane-v0.4.20-universal.dmg)
 
-macOS 13 atau lebih baru · DMG Universal untuk Apple silicon dan Intel · Antarmuka berbahasa Inggris
+macOS 13 or later · One universal DMG for Apple silicon and Intel · English interface
 
-[Panduan instalasi](docs/installation.md) · [Catatan rilis](https://github.com/alhamsya/mouselane/releases/tag/v0.4.20) · [Checksum SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.20/MouseLane-v0.4.20-universal.dmg.sha256)
+[Installation guide](docs/installation.md) · [Release notes](https://github.com/alhamsya/mouselane/releases/tag/v0.4.20) · [SHA-256 checksum](https://github.com/alhamsya/mouselane/releases/download/v0.4.20/MouseLane-v0.4.20-universal.dmg.sha256)
 
 > [!IMPORTANT]
-> MouseLane 0.4.20 memakai tanda tangan lokal dan belum dinotarisasi Apple. macOS dapat memblokir pembukaan pertama. Baca [panduan keamanan dan verifikasi](docs/installation.md#verifikasi-unduhan) sebelum memberi izin kendali. Pengujian pada dua Mac fisik belum selesai.
+> MouseLane 0.4.20 is signed locally and has not been notarized by Apple. macOS may block it on first launch. Read the [verification and security guidance](docs/installation.md#verify-the-download) before granting access. Testing on two physical Macs is still in progress.
 
-## Yang baru di 0.4.20
+## What’s new in 0.4.20
 
-- Pilih **Check Connection…** dari menu bar untuk [memeriksa sambungan](docs/installation.md#memeriksa-sambungan). Saat sesi aktif, MouseLane menunggu balasan baru dan menampilkan nama Mac pasangan, jalur yang terdeteksi, serta waktu bolak-balik pesan.
-- Di Mac A, [pilih jalur](docs/installation.md#saat-kabel-dan-wi-fi-sama-sama-terhubung) **Automatic**, **Cable**, atau **Wi-Fi** sebelum memilih Mac B. Mode otomatis mengutamakan kabel saat penerima yang sama terdeteksi lewat kedua jalur.
-- Saat jaringan sibuk, MouseLane meneruskan posisi kursor terbaru yang tertunda lewat UDP jika tersedia. Klik, gulir, dan ketikan tetap dikirim berurutan melalui TCP.
+- Choose **Check Connection…** in the menu bar to [check the connection](docs/installation.md#check-the-connection). During a session, MouseLane waits for a fresh reply and shows the other Mac’s name, the network path when known, and the message round-trip time.
+- On Mac A, [choose a connection mode](docs/installation.md#choose-cable-or-wi-fi) before selecting Mac B. **Automatic** prefers a wired connection when the same receiver appears over both **Cable** and **Wi-Fi**.
+- When the network is busy, MouseLane sends the latest pending pointer position over UDP when available. Clicks, scrolling, and keystrokes stay in order over TCP.
 
-Untuk memeriksa versi, pilih **MouseLane → About MouseLane** di sebelah logo Apple. [Periksa salinan yang terbuka](docs/installation.md#memeriksa-versi) atau [lihat cara membaca log](docs/installation.md#memeriksa-latensi).
+To check the version, choose **MouseLane → About MouseLane** next to the Apple menu. You can also [identify the running copy](docs/installation.md#check-the-version) or [inspect latency logs](docs/installation.md#inspect-latency-logs).
 
-## Mulai menggunakan MouseLane
+## Get started
 
-1. Hubungkan kedua Mac ke jaringan lokal yang sama. Buka DMG di masing-masing Mac, lalu seret **MouseLane** ke **Applications**.
-2. Di Mac B, pilih **Receive Mouse and Keyboard**. Di Mac A yang terhubung ke mouse dan keyboard, pilih **Share Mouse and Keyboard**.
-3. Di Mac A, pilih **Left**, **Right**, **Above**, atau **Below** di bagian **Mac B Position**. Pilih nama Mac B, cocokkan kode enam angka di kedua layar, lalu pilih **Codes Match** di kedua Mac jika kodenya sama.
-4. Geser kursor melewati bagian tengah tepi layar yang dipilih. Keyboard mengikuti kursor. Geser kembali untuk melanjutkan pekerjaan di Mac A.
+1. Connect both Macs to the same local network. Open the DMG on each Mac and drag **MouseLane** to **Applications**.
+2. On Mac B, choose **Receive Mouse and Keyboard**. On Mac A, the Mac with your mouse and keyboard, choose **Share Mouse and Keyboard**.
+3. On Mac A, set **Mac B Position** to **Left**, **Right**, **Above**, or **Below**, then select Mac B by name. Compare the six-digit codes. Choose **Codes Match** on both Macs only if you recognize the other Mac and the codes match.
+4. Move the pointer across the middle of the selected edge. The keyboard follows the pointer. Cross back to resume working on Mac A.
 
-**Tekan Control–Option–G untuk langsung memutus sesi.** Jika kursor tertahan di tepi, lepaskan tombol mouse dan keyboard terlebih dahulu.
+**Press Control–Option–G to disconnect immediately.** If the pointer stops at the edge, release any keys and mouse buttons first.
 
-![Mac B dapat ditempatkan di kiri, kanan, atas, atau bawah Mac A](docs/brand/Placement.svg)
+![Mac B can sit to the left, right, above, or below Mac A](docs/brand/Placement.svg)
 
-## Beberapa monitor di Mac A
+## Multiple displays on Mac A
 
-Untuk susunan **Mac A → Monitor 1 → Monitor 2 → Mac B**, pilih **Right** dan **Automatic · Monitor 2**. Kursor tetap bergerak normal di ketiga layar Mac A. Saat melewati tepi kanan Monitor 2, kursor dan keyboard berpindah ke Mac B.
+For **Mac A → Monitor 1 → Monitor 2 → Mac B**, choose **Right** and **Automatic · Monitor 2**. The pointer moves normally across all three local displays. Crossing the right edge of Monitor 2 transfers the pointer and keyboard to Mac B.
 
-Seret kotak hijau **Mac B** ke tepi luar layar mana pun untuk mengubah posisinya. [Lihat cara mengatur beberapa monitor](docs/installation.md#jika-mac-a-punya-beberapa-monitor).
+Drag the green **Mac B** tile to any free outer edge to change its position. [See how to arrange multiple displays](docs/installation.md#use-multiple-displays-on-mac-a).
 
-## Pengaturan dan privasi
+## Settings and privacy
 
-Klik ikon Dock untuk membuka pengaturan. Ikon menu bar menampilkan status koneksi dan pilihan **Launch at Login**. Saat login, aplikasi tetap menunggu persetujuan baru dari kedua Mac.
+Click the Dock icon to open settings. The menu bar icon shows connection status and offers **Launch at Login**. Both Macs must approve each new session, even after login.
 
-MouseLane mengenkripsi input selama sesi dan tidak menyimpan riwayat ketikan. Clipboard dan jendela tetap terpisah. Hanya sambungkan Mac yang kamu percaya. Jika memakai Tailscale, kedua Mac tetap membutuhkan akses ke jaringan lokal yang sama.
+MouseLane encrypts input during a session and keeps no typing history. Windows and clipboards stay separate. Only connect Macs you trust. If you use Tailscale, both Macs still need access to the same local network.
 
-## Bantuan
+## Help
 
-Baca [cara menyambungkan kedua Mac dan mengatasi masalah](docs/installation.md). Untuk melaporkan kendala, [buka issue](https://github.com/alhamsya/mouselane/issues/new) dan sertakan versi macOS, jenis Mac, serta langkah untuk mengulangi masalah. Hindari membagikan kode pemasangan, nama perangkat, alamat IP, dan isi ketikan.
+See the [setup and troubleshooting guide](docs/installation.md). To [report a problem](https://github.com/alhamsya/mouselane/issues/new), include your macOS version, Mac model, and steps to reproduce it. Leave out pairing codes, device names, IP addresses, and anything you typed.
 
-Repo ini berisi panduan, [spesifikasi awal](docs/superpowers/specs/2026-12-25-mouselane-macos.md), [rencana awal](docs/superpowers/plans/2026-12-25-mouselane-macos.md), dan [aset visual](docs/brand/README.md). Arsip otomatis **Source code** dari GitHub berisi berkas repo publik tersebut. Untuk memasang aplikasi, pilih berkas **.dmg**.
+This repository contains the guides, [original specification](docs/superpowers/specs/2026-12-25-mouselane-macos.md), [implementation plan](docs/superpowers/plans/2026-12-25-mouselane-macos.md), and [artwork](docs/brand/README.md). GitHub’s automatic **Source code** archives contain these public files. Choose the **.dmg** to install MouseLane.

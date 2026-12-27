@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 152" width="720" height="152" role="img" aria-labelledby="title detail">
-  <title id="title">Empat pilihan posisi Mac B terhadap Mac A</title>
-  <desc id="detail">Kursor dapat menyeberang dua arah lewat tepi yang berhadapan. B dapat ditempatkan di kiri, kanan, atas, atau bawah A.</desc>
+  <title id="title">Four positions for Mac B relative to Mac A</title>
+  <desc id="detail">The pointer crosses in either direction through the facing edges. Place Mac B to the left, right, above, or below Mac A.</desc>
   <style>
     text { font: 650 18px system-ui, sans-serif; text-anchor: middle }
     .label { fill: #132749; font-size: 16px; font-weight: 550 }
@@ -25,24 +25,24 @@
     <use href="#b" x="-78" y="-22"/>
     <use href="#across"/>
     <use href="#a" x="14" y="-22"/>
-    <text class="label" y="82">Kiri</text>
+    <text class="label" y="82">Left</text>
   </g>
   <g transform="translate(270 59)">
     <use href="#a" x="-78" y="-22"/>
     <use href="#across"/>
     <use href="#b" x="14" y="-22"/>
-    <text class="label" y="82">Kanan</text>
+    <text class="label" y="82">Right</text>
   </g>
   <g transform="translate(450 59)">
     <use href="#b" x="-32" y="-57"/>
     <use href="#across" transform="rotate(90)"/>
     <use href="#a" x="-32" y="13"/>
-    <text class="label" y="82">Atas</text>
+    <text class="label" y="82">Above</text>
   </g>
   <g transform="translate(630 59)">
     <use href="#a" x="-32" y="-57"/>
     <use href="#across" transform="rotate(90)"/>
     <use href="#b" x="-32" y="13"/>
-    <text class="label" y="82">Bawah</text>
+    <text class="label" y="82">Below</text>
   </g>
 </svg>

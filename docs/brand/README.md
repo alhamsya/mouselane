@@ -1,27 +1,27 @@
-# Identitas visual MouseLane
+# MouseLane visual identity
 
-<img src="MouseLane.svg" width="380" alt="Logo MouseLane">
+<img src="MouseLane.svg" width="380" alt="MouseLane logo">
 
-Dua jalur hijau toska mewakili dua Mac. Keduanya bertemu pada satu kursor putih. Nama MouseLane digambar sebagai kurva vektor agar tampil konsisten tanpa perlu memasang font.
+Two teal paths represent the two Macs. They meet at a single white pointer. The MouseLane wordmark uses vector outlines so it looks the same without a custom font.
 
-| Aset | Berkas | Pemakaian |
+| Asset | Files | Where to use it |
 | --- | --- | --- |
-| Logo utama | [SVG](MouseLane.svg) | README dan dokumentasi. Warna tulisan menyesuaikan tema terang atau gelap. |
-| Ikon persegi | [PNG transparan](MouseLane.png) | Sumber ikon macOS dan pratinjau beresolusi tinggi. |
-| Ikon macOS | [MouseLane.icns](../../Resources/MouseLane.icns) | Ikon Finder, aplikasi, dan paket distribusi. |
-| Menu bar terhubung | [SVG](ConnectedTemplate.svg) · [1×](../../Resources/MenuBar/ConnectedTemplate.png) · [2×](../../Resources/MenuBar/ConnectedTemplate@2x.png) | Kursor penuh dengan dua jalur bersambung. Gunakan setelah kedua Mac menyetujui sesi. |
-| Menu bar terputus | [SVG](DisconnectedTemplate.svg) · [1×](../../Resources/MenuBar/DisconnectedTemplate.png) · [2×](../../Resources/MenuBar/DisconnectedTemplate@2x.png) | Kursor bergaris luar dengan dua jalur terputus. Gunakan juga saat memilih pasangan. |
-| Posisi Mac | [SVG](Placement.svg) | Petunjuk memilih tepi perpindahan. |
+| Primary logo | [SVG](MouseLane.svg) | README and documentation. The lettering adapts to light and dark themes. |
+| Square icon | [Transparent PNG](MouseLane.png) | Source for the macOS icon and high-resolution previews. |
+| macOS icon | [MouseLane.icns](../../Resources/MouseLane.icns) | Finder, the app, and distribution packages. |
+| Connected menu bar icon | [SVG](ConnectedTemplate.svg) · [1×](../../Resources/MenuBar/ConnectedTemplate.png) · [2×](../../Resources/MenuBar/ConnectedTemplate@2x.png) | A solid pointer with two continuous paths. Use after both Macs approve the session. |
+| Disconnected menu bar icon | [SVG](DisconnectedTemplate.svg) · [1×](../../Resources/MenuBar/DisconnectedTemplate.png) · [2×](../../Resources/MenuBar/DisconnectedTemplate@2x.png) | An outlined pointer with two broken paths. Also use while choosing a Mac. |
+| Mac placement | [SVG](Placement.svg) | Shows which edge the pointer crosses. |
 
-## Ukuran dan integrasi
+## Sizes and integration
 
-<img src="MouseLane.png" width="128" alt="Ikon MouseLane"> <img src="MouseLane.png" width="64" alt=""> <img src="MouseLane.png" width="32" alt=""> <img src="MouseLane.png" width="16" alt="">
+<img src="MouseLane.png" width="128" alt="MouseLane app icon"> <img src="MouseLane.png" width="64" alt=""> <img src="MouseLane.png" width="32" alt=""> <img src="MouseLane.png" width="16" alt="">
 
-- Ikon aplikasi mencakup 16, 32, 128, 256, dan 512 pt pada skala 1× dan 2×. Simpan `MouseLane.icns` di `Contents/Resources/` dengan `CFBundleIconFile` bernilai `MouseLane.icns`. Lihat [format iconset Apple](https://developer.apple.com/library/archive/documentation/Xcode/Reference/xcode_ref-Asset_Catalog_Format/IconSetType.html).
-- Salin keempat PNG menu bar ke `Contents/Resources/`. Muat gambar sesuai nama dasar pada 18 pt, lalu gunakan [`NSImage.isTemplate`](https://developer.apple.com/documentation/appkit/nsimage/istemplate) agar macOS mengatur warnanya. Tambahkan teks status untuk VoiceOver dan menu.
-- Muat kedua gambar sekali saat aplikasi dibuka. Ubah ikon hanya ketika status koneksi berubah. Gerak kursor tidak memicu penggambaran ulang menu bar.
-- Sertakan hanya ICNS dan PNG menu bar dalam aplikasi. Sumber grafis, logo README, dan diagram tetap di dokumentasi.
+- The app icon includes 16, 32, 128, 256, and 512 pt sizes at 1× and 2×. Place `MouseLane.icns` in `Contents/Resources/` and set `CFBundleIconFile` to `MouseLane.icns`. See [Apple’s icon set format](https://developer.apple.com/library/archive/documentation/Xcode/Reference/xcode_ref-Asset_Catalog_Format/IconSetType.html).
+- Copy all four menu bar PNGs to `Contents/Resources/`. Load each image by its base name at 18 pt and set [`NSImage.isTemplate`](https://developer.apple.com/documentation/appkit/nsimage/istemplate) so macOS controls the color. Provide status text for VoiceOver and the menu.
+- Load both images once at launch. Change the icon only when the connection state changes. Pointer movement should never redraw the menu bar.
+- Bundle only the ICNS and menu bar PNGs. Keep the source artwork, README logo, and diagrams in the documentation.
 
-## Pemeriksaan aset
+## Check the assets
 
-Gunakan `iconutil --convert iconset --output /tmp/MouseLane.iconset Resources/MouseLane.icns` dari akar repo untuk memeriksa sepuluh representasi ikon di macOS. Resolusi kedua pasangan PNG menu bar harus 18 × 18 dan 36 × 36 piksel dengan latar transparan. Uji keterbacaan status pada tema terang dan gelap serta layar Retina dan non-Retina.
+From the repository root on macOS, run `iconutil --convert iconset --output /tmp/MouseLane.iconset Resources/MouseLane.icns` to inspect the ten icon representations. Each pair of menu bar PNGs should measure 18 × 18 and 36 × 36 pixels with transparent backgrounds. Check that the two states are easy to tell apart in light and dark mode on Retina and non-Retina displays.
