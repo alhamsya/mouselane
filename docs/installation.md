@@ -1,6 +1,6 @@
 # Memasang MouseLane di dua Mac
 
-[Unduh MouseLane 0.4.13](https://github.com/alhamsya/mouselane/releases/download/v0.4.13/MouseLane-v0.4.13-universal.dmg) · [Semua rilis](https://github.com/alhamsya/mouselane/releases)
+[Unduh MouseLane 0.4.14](https://github.com/alhamsya/mouselane/releases/download/v0.4.14/MouseLane-v0.4.14-universal.dmg) · [Semua rilis](https://github.com/alhamsya/mouselane/releases)
 
 Gunakan dua Mac dengan macOS 13 atau lebih baru, terhubung melalui Wi-Fi atau Ethernet di jaringan lokal yang sama. Pasang DMG Universal yang sama di kedua Mac. Paket ini mendukung Apple silicon (`arm64`) dan Intel (`x86_64`). Antarmuka MouseLane berbahasa Inggris. Nama pengaturan dan dialog sistem mengikuti bahasa macOS. Pengujian otomatis mencakup versi Apple silicon dan versi Intel melalui Rosetta di Mac dengan Apple silicon. Performa jaringan, izin pada tiap versi macOS, serta kendali fisik pada dua Mac masih perlu diuji.
 
@@ -8,11 +8,11 @@ Gunakan dua Mac dengan macOS 13 atau lebih baru, terhubung melalui Wi-Fi atau Et
 
 Paket ini memakai tanda tangan lokal ad hoc. Identitas pengembang belum diverifikasi melalui Developer ID dan paket belum dinotarisasi Apple. Karena aplikasi dapat meneruskan ketikan serta mengendalikan Mac lain, gunakan hanya jika kamu mempercayai sumber dan perangkat pasangannya.
 
-1. Unduh [DMG](https://github.com/alhamsya/mouselane/releases/download/v0.4.13/MouseLane-v0.4.13-universal.dmg) dan [berkas SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.13/MouseLane-v0.4.13-universal.dmg.sha256) dari akun **alhamsya** di GitHub. Simpan di folder Unduhan dengan nama asli.
+1. Unduh [DMG](https://github.com/alhamsya/mouselane/releases/download/v0.4.14/MouseLane-v0.4.14-universal.dmg) dan [berkas SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.14/MouseLane-v0.4.14-universal.dmg.sha256) dari akun **alhamsya** di GitHub. Simpan di folder Unduhan dengan nama asli.
 2. Untuk memeriksa kesesuaian berkas, buka Terminal dan jalankan perintah berikut.
 
    ```sh
-   cd ~/Downloads && shasum -a 256 -c MouseLane-v0.4.13-universal.dmg.sha256
+   cd ~/Downloads && shasum -a 256 -c MouseLane-v0.4.14-universal.dmg.sha256
    ```
 
 3. Hasil yang sesuai berakhir dengan **OK**. Jika pemeriksaan gagal, hentikan pemasangan. Nilai SHA-256 memeriksa kecocokan berkas dengan rilis, tanpa menjamin keamanan aplikasi.
@@ -20,13 +20,13 @@ Paket ini memakai tanda tangan lokal ad hoc. Identitas pengembang belum diverifi
 ## Memasang dan membuka
 
 1. Jika kamu memperbarui MouseLane, pilih **Disconnect** lalu **Quit MouseLane**. Pilihan posisi Mac B yang tersimpan tetap berlaku. Unduh DMG di kedua Mac atau salin berkas yang sudah diperiksa melalui AirDrop atau USB.
-2. Di masing-masing Mac, buka **MouseLane-v0.4.13-universal.dmg** lalu seret **MouseLane** ke **Applications**. Keluarkan disk penginstal dan buka salinan dari **Applications**. Pastikan judul jendelanya **MouseLane 0.4.13 (Build 20)** di kedua Mac. Kamu juga bisa memilih **About MouseLane** dari menu aplikasi atau ikon menu bar.
+2. Di masing-masing Mac, buka **MouseLane-v0.4.14-universal.dmg** lalu seret **MouseLane** ke **Applications**. Keluarkan disk penginstal dan buka salinan dari **Applications**. Pastikan versi **0.4.14** muncul di judul jendela pada kedua Mac. Kamu juga bisa memilih **About MouseLane** dari menu aplikasi atau ikon menu bar.
 3. Jika macOS tidak dapat memverifikasi pengembang, baca [panduan keamanan Apple](https://support.apple.com/id-id/102445). Hanya jika kamu yakin dengan sumbernya dan memahami risikonya, gunakan **System Settings → Privacy & Security → Open Anyway** untuk MouseLane bila tersedia. Jangan menonaktifkan Gatekeeper. Jika macOS menyatakan aplikasi rusak atau berbahaya, hentikan pemasangan.
 4. Siapkan trackpad atau mouse lokal di kedua Mac dan mulai dengan dokumen kosong. Tekan **Control–Option–G** untuk langsung memutus sesi.
 
 ## Memeriksa versi
 
-Buka **Finder → Applications → MouseLane**. Judul jendela untuk rilis ini adalah **MouseLane 0.4.13 (Build 20)**. Saat jendela aktif, klik **MouseLane** di sebelah logo Apple lalu pilih **About MouseLane**. Pilihan yang sama juga tersedia dari ikon MouseLane di menu bar.
+Buka **Finder → Applications → MouseLane**. Periksa apakah judul jendela menampilkan versi **0.4.14**. Saat jendela aktif, klik **MouseLane** di sebelah logo Apple lalu pilih **About MouseLane**. Pilihan yang sama juga tersedia dari ikon MouseLane di menu bar.
 
 Jika judul hanya bertuliskan **MouseLane** dan menu About tidak ada, kamu mungkin membuka salinan lama. Pilih **Quit MouseLane** atau tekan **⌘Q**, keluarkan disk penginstal, lalu buka kembali MouseLane langsung dari **Applications**. Di Finder, pilih aplikasi dan tekan **⌘I** untuk memeriksa versi berkas sebelum membukanya.
 
@@ -42,7 +42,7 @@ Jika judul hanya bertuliskan **MouseLane** dan menu About tidak ada, kamu mungki
 
 Jika sakelar **Accessibility** atau **Input Monitoring** sudah aktif tetapi MouseLane masih meminta izin yang sama, periksa aplikasi yang sedang berjalan di Mac tersebut.
 
-1. Jika layar izin menampilkan **Show This Copy in Finder**, klik tombol itu untuk melihat lokasi aplikasi. Pilih **Quit MouseLane**. Pastikan versi 0.4.13 ada di **Applications**, keluarkan disk penginstal, lalu buka aplikasi dari **Applications**.
+1. Jika layar izin menampilkan **Show This Copy in Finder**, klik tombol itu untuk melihat lokasi aplikasi. Pilih **Quit MouseLane**. Pastikan versi 0.4.14 ada di **Applications**, keluarkan disk penginstal, lalu buka aplikasi dari **Applications**.
 2. Pilih peran Mac itu lagi dan kembali ke MouseLane setelah memeriksa izin. Jika masih tertahan, klik **Check Again**.
 3. Jika MouseLane masih meminta izin yang sama, tutup aplikasi. Di **System Settings → Privacy & Security**, buka bagian izin yang diminta. Jika tersedia, gunakan tombol **−** untuk menghapus entri MouseLane lama dan **+** untuk menambahkan kembali MouseLane yang sudah kamu verifikasi dari **Applications**. Aktifkan izin itu sendiri, lalu buka kembali MouseLane.
 
@@ -58,7 +58,7 @@ MouseLane membaca susunan layar dari macOS. Di **Mac B Position**, **Mac A** men
 - Jika tiga layar lokal berjajar, ada delapan posisi untuk B. Pilih sisi paling kiri atau kanan, atau sisi atas atau bawah salah satu layar. Jika kamu melepas B di batas antara dua layar lokal, B kembali ke posisi semula.
 - Untuk mengubah posisi saat sesi berlangsung, kembalikan kursor ke Mac A dan pilih **Mac B Position…** dari menu bar. Jika monitor dicabut, dipasang, atau ditata ulang di macOS selama sesi, sambungkan kembali dan periksa peta.
 
-Saat kendali berpindah ke B, MouseLane meminta macOS menahan dan menyembunyikan kursor A. Saat kembali ke A, kursor B disembunyikan sampai ada gerakan berikutnya. Trackpad lokal B tetap dapat digunakan. Jika kedua kursor masih bergerak bersama, tekan **Control–Option–G**, pastikan kedua Mac menjalankan v0.4.13, dan catat sisi serta monitor yang digunakan. Jangan mengetik informasi sensitif saat menguji.
+Saat kendali berpindah ke B, MouseLane meminta macOS menahan dan menyembunyikan kursor A. Saat kembali ke A, kursor B disembunyikan sampai ada gerakan berikutnya. Trackpad lokal B tetap dapat digunakan. Jika kedua kursor masih bergerak bersama, tekan **Control–Option–G**, pastikan kedua Mac menjalankan v0.4.14, dan catat sisi serta monitor yang digunakan. Jangan mengetik informasi sensitif saat menguji.
 
 ## Membuka pengaturan
 
@@ -96,6 +96,20 @@ Saat koneksi gagal, aplikasi menghentikan sesi. Jika koneksi terdiam tanpa melap
 - Tekan **Control–Option–G** pada salah satu Mac atau pilih **Disconnect** di menu bar untuk mengakhiri sesi. Gunakan trackpad lokal bila perlu. Jika izin berubah, salah satu Mac tidur, atau koneksi hilang, sambungkan kembali setelah keduanya siap. Tidak ada persetujuan otomatis.
 - Jika pintasan darurat tidak dapat didaftarkan, periksa konflik pintasan di Pengaturan Sistem sebelum mencoba lagi. Jika izin sudah diberikan tetapi belum terdeteksi, [periksa salinan aplikasi](#jika-izin-sudah-aktif).
 
+## Memeriksa latensi
+
+1. Gunakan MouseLane 0.4.14 di kedua Mac untuk mendapatkan catatan dari kedua sisi. Setelah koneksi disetujui dan siap digunakan, masing-masing Mac menyimpan ringkasan setiap lima detik.
+2. Saat terasa jeda, catat waktunya dan pilih **MouseLane → Show Latency Log in Finder** di masing-masing Mac. Saat sesi aktif, pilihan ini juga menyimpan pengukuran terbaru. File berada di `~/Library/Logs/MouseLane/latency.jsonl` pada Mac tersebut.
+3. Bandingkan catatan dengan waktu `utc` yang berdekatan. Mac A mencatat umur input saat diterima (`eventAge`) dan waktu tunggu pengiriman (`relayWait`). Mac B mencatat lama penyerahan input ke macOS (`post`). Kedua Mac mencatat waktu bolak-balik pesan (`heartbeat`) dan statistik TCP jika tersedia.
+
+Waktu bolak-balik mencakup perjalanan pergi dan pulang. Untuk mengetahui waktu sampai kursor terlihat di layar Mac B, masih diperlukan pengamatan layar. Lonjakan pada satu angka saja belum cukup untuk menentukan penyebab jeda.
+
+### Privasi dan penyimpanan
+
+Log tetap terpisah di masing-masing Mac. MouseLane tidak mengunggah log. Statistik ini tidak menyimpan isi ketikan, kode tombol, posisi kursor, nama perangkat, alamat jaringan atau kode persetujuan.
+
+Setiap Mac menghapus catatan berumur 24 jam dari file aktif dan `latency.previous.jsonl`, termasuk saat sesi sudah berakhir. Jika Mac tidur atau aplikasi ditutup, pembersihan dilanjutkan saat Mac bangun atau aplikasi dibuka kembali. Batas ukuran 1 MiB per file dengan satu cadangan dapat membuat catatan lama terhapus lebih awal. Salinan yang kamu simpan di tempat lain tetap ada.
+
 ## Menghapus aplikasi
 
-Akhiri sesi. Nonaktifkan **Launch at Login** jika aktif. Pilih **Quit MouseLane**, pindahkan aplikasi dari Applications ke Tong Sampah, lalu cabut akses di Pengaturan Sistem → Privasi & Keamanan pada kedua Mac. Pengaturan sisi layar tersimpan di Mac tersebut.
+Akhiri sesi. Nonaktifkan **Launch at Login** jika aktif. Pilih **Quit MouseLane**, pindahkan aplikasi dari Applications ke Tong Sampah, lalu cabut akses di Pengaturan Sistem → Privasi & Keamanan pada kedua Mac. Pengaturan sisi layar tersimpan di Mac tersebut. Jika ingin menghapus log saat mencopot aplikasi, hapus juga `latency.jsonl` dan `latency.previous.jsonl` dari `~/Library/Logs/MouseLane/` pada masing-masing Mac.

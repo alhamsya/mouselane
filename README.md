@@ -2,22 +2,22 @@
 
 **Satu mouse dan satu keyboard untuk dua Mac.** Geser kursor melewati tepi layar dan langsung ketik di Mac sebelah. Masing-masing Mac menjalankan aplikasinya sendiri tanpa streaming layar.
 
-## [Unduh MouseLane 0.4.13 untuk macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.13/MouseLane-v0.4.13-universal.dmg)
+## [Unduh MouseLane 0.4.14 untuk macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.14/MouseLane-v0.4.14-universal.dmg)
 
 macOS 13 atau lebih baru · DMG Universal untuk Apple silicon dan Intel · Antarmuka berbahasa Inggris
 
-[Panduan instalasi](docs/installation.md) · [Catatan rilis](https://github.com/alhamsya/mouselane/releases/tag/v0.4.13) · [Checksum SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.13/MouseLane-v0.4.13-universal.dmg.sha256)
+[Panduan instalasi](docs/installation.md) · [Catatan rilis](https://github.com/alhamsya/mouselane/releases/tag/v0.4.14) · [Checksum SHA-256](https://github.com/alhamsya/mouselane/releases/download/v0.4.14/MouseLane-v0.4.14-universal.dmg.sha256)
 
 > [!IMPORTANT]
-> MouseLane 0.4.13 memakai tanda tangan lokal dan belum dinotarisasi Apple. macOS dapat memblokir pembukaan pertama. Baca [panduan keamanan dan verifikasi](docs/installation.md#verifikasi-unduhan) sebelum memberi izin kendali. Pengujian pada dua Mac fisik belum selesai.
+> MouseLane 0.4.14 memakai tanda tangan lokal dan belum dinotarisasi Apple. macOS dapat memblokir pembukaan pertama. Baca [panduan keamanan dan verifikasi](docs/installation.md#verifikasi-unduhan) sebelum memberi izin kendali. Pengujian pada dua Mac fisik belum selesai.
 
-## Yang baru di 0.4.13
+## Yang baru di 0.4.14
 
-- Kursor masuk ke Mac B sesuai posisi terkininya di tepi layar. Perpindahan kembali ke Mac A lebih mudah saat ukuran kedua layar berbeda.
-- Peta posisi Mac B tetap bisa diseret saat daftar perangkat berubah. MouseLane juga menjaga sesi saat macOS mengirim pemberitahuan layar tanpa perubahan susunan.
-- Saat koneksi putus di tengah pintasan atau saat menyeret, Mac B melepaskan tombol sesuai urutan dan mempertahankan status tombol kombinasi yang masih ditekan.
+- Saat kursor terasa lambat, pilih **MouseLane → Show Latency Log in Finder**. Mac A mencatat waktu pemrosesan input dan antrean pengiriman. Mac B mencatat waktu penyerahan input ke macOS. Keduanya mencatat kondisi jaringan.
+- Setiap Mac menyimpan log sendiri dan menghapus catatan yang berumur 24 jam, termasuk yang ada di file cadangan. MouseLane tidak merekam isi ketikan atau posisi kursor di log.
+- Pengukuran waktu bolak-balik kini memperhitungkan balasan yang terlambat selama masih dalam batas waktu sesi.
 
-Periksa judul jendela **MouseLane 0.4.13 (Build 20)** atau pilih **MouseLane → About MouseLane** di sebelah logo Apple. Jika judul hanya menampilkan nama aplikasi, [periksa salinan yang terbuka](docs/installation.md#memeriksa-versi).
+Untuk memeriksa versi, pilih **MouseLane → About MouseLane** di sebelah logo Apple. [Periksa salinan yang terbuka](docs/installation.md#memeriksa-versi) atau [lihat cara membaca log](docs/installation.md#memeriksa-latensi).
 
 ## Mulai menggunakan MouseLane
 
