@@ -1,21 +1,23 @@
 <h1><img src="docs/brand/MouseLane.svg" width="340" alt="MouseLane"></h1>
 
-**Use one mouse and keyboard across two Macs.** Move the pointer past the edge of one screen and start typing on the other Mac. Each Mac runs its own apps. MouseLane sends input over your local network without streaming either screen.
+**Use one mouse and keyboard across two Macs.** Move the pointer to the edge of one screen and start typing on the other Mac. Each Mac runs its own apps. MouseLane sends input over your local network without streaming either screen.
 
-## [Download MouseLane 0.4.20 for macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.20/MouseLane-v0.4.20-universal.dmg)
+## [Download MouseLane 0.4.23 for macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.23/MouseLane-v0.4.23-universal.dmg)
 
 macOS 13 or later · One universal DMG for Apple silicon and Intel · English interface
 
-[Installation guide](docs/installation.md) · [Release notes](https://github.com/alhamsya/mouselane/releases/tag/v0.4.20) · [SHA-256 checksum](https://github.com/alhamsya/mouselane/releases/download/v0.4.20/MouseLane-v0.4.20-universal.dmg.sha256)
+[Installation guide](docs/installation.md) · [Release notes](https://github.com/alhamsya/mouselane/releases/tag/v0.4.23) · [SHA-256 checksum](https://github.com/alhamsya/mouselane/releases/download/v0.4.23/MouseLane-v0.4.23-universal.dmg.sha256)
 
 > [!IMPORTANT]
-> MouseLane 0.4.20 is signed locally and has not been notarized by Apple. macOS may block it on first launch. Read the [verification and security guidance](docs/installation.md#verify-the-download) before granting access. Testing on two physical Macs is still in progress.
+> MouseLane 0.4.23 is signed locally and has not been notarized by Apple. macOS may block it on first launch. Read the [verification and security guidance](docs/installation.md#verify-the-download) before granting access. Testing on two physical Macs is still in progress.
 
-## What’s new in 0.4.20
+## What’s new in 0.4.23
 
-- Choose **Check Connection…** in the menu bar to [check the connection](docs/installation.md#check-the-connection). During a session, MouseLane waits for a fresh reply and shows the other Mac’s name, the network path when known, and the message round-trip time.
-- On Mac A, [choose a connection mode](docs/installation.md#choose-cable-or-wi-fi) before selecting Mac B. **Automatic** prefers a wired connection when the same receiver appears over both **Cable** and **Wi-Fi**.
-- When the network is busy, MouseLane sends the latest pending pointer position over UDP when available. Clicks, scrolling, and keystrokes stay in order over TCP.
+- **MouseLane → Settings…** (⌘,) opens a separate [update panel](docs/installation.md#open-settings) with the installed version and preferences for this Mac.
+- MouseLane checks GitHub daily and downloads verified updates when pairing and sharing are off. Automatic installation is optional and starts off disabled. Choose **Later** to postpone automatic installation of that version for 24 hours.
+- The pointer switches Macs when it reaches the selected edge in either direction. With two external displays, you can move directly between Monitor 2 and Mac B.
+
+**Updating from 0.4.20?** [Install the DMG](docs/installation.md#install-and-open-the-app) once on each Mac. You can then manage future updates from Settings.
 
 To check the version, choose **MouseLane → About MouseLane** next to the Apple menu. You can also [identify the running copy](docs/installation.md#check-the-version) or [inspect latency logs](docs/installation.md#inspect-latency-logs).
 
@@ -23,7 +25,7 @@ To check the version, choose **MouseLane → About MouseLane** next to the Apple
 
 1. Connect both Macs to the same local network. Open the DMG on each Mac and drag **MouseLane** to **Applications**.
 2. On Mac B, choose **Receive Mouse and Keyboard**. On Mac A, the Mac with your mouse and keyboard, choose **Share Mouse and Keyboard**.
-3. On Mac A, set **Mac B Position** to **Left**, **Right**, **Above**, or **Below**, then select Mac B by name. Compare the six-digit codes. Choose **Codes Match** on both Macs only if you recognize the other Mac and the codes match.
+3. On Mac A, [choose a connection mode](docs/installation.md#choose-cable-or-wi-fi) and set **Mac B Position** to **Left**, **Right**, **Above**, or **Below**, then select Mac B by name. Compare the six-digit codes. Choose **Codes Match** on both Macs only if you recognize the other Mac and the codes match.
 4. Move the pointer across the middle of the selected edge. The keyboard follows the pointer. Cross back to resume working on Mac A.
 
 **Press Control–Option–G to disconnect immediately.** If the pointer stops at the edge, release any keys and mouse buttons first.
@@ -38,7 +40,7 @@ Drag the green **Mac B** tile to any free outer edge to change its position. [Se
 
 ## Settings and privacy
 
-Click the Dock icon to open settings. The menu bar icon shows connection status and offers **Launch at Login**. Both Macs must approve each new session, even after login.
+Click the Dock icon to open the connection window. The menu bar icon offers **Settings…**, [**Check Connection…**](docs/installation.md#check-the-connection) and **Launch at Login**. Both Macs must approve each new session, even after login.
 
 MouseLane encrypts input during a session and keeps no typing history. Windows and clipboards stay separate. Only connect Macs you trust. If you use Tailscale, both Macs still need access to the same local network.
 
