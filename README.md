@@ -2,20 +2,22 @@
 
 **Use one mouse and keyboard across two Macs.** Move the pointer to the edge of one screen and start typing on the other Mac. Each Mac runs its own apps. MouseLane sends input over your local network without streaming either screen.
 
-## [Download MouseLane 0.4.23 for macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.23/MouseLane-v0.4.23-universal.dmg)
+## [Download MouseLane 0.4.27 for macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.27/MouseLane-v0.4.27-universal.dmg)
 
 macOS 13 or later · One universal DMG for Apple silicon and Intel · English interface
 
-[Installation guide](docs/installation.md) · [Release notes](https://github.com/alhamsya/mouselane/releases/tag/v0.4.23) · [SHA-256 checksum](https://github.com/alhamsya/mouselane/releases/download/v0.4.23/MouseLane-v0.4.23-universal.dmg.sha256)
+[Installation guide](docs/installation.md) · [Release notes](https://github.com/alhamsya/mouselane/releases/tag/v0.4.27) · [SHA-256 checksum](https://github.com/alhamsya/mouselane/releases/download/v0.4.27/MouseLane-v0.4.27-universal.dmg.sha256)
 
 > [!IMPORTANT]
-> MouseLane 0.4.23 is signed locally and has not been notarized by Apple. macOS may block it on first launch. Read the [verification and security guidance](docs/installation.md#verify-the-download) before granting access. Testing on two physical Macs is still in progress.
+> MouseLane 0.4.27 is signed locally and has not been notarized by Apple. macOS may block it on first launch. Read the [verification and security guidance](docs/installation.md#verify-the-download) before granting access. Testing on two physical Macs is still in progress.
 
-## What’s new in 0.4.23
+## What’s new in 0.4.27
 
-- **MouseLane → Settings…** (⌘,) opens a separate [update panel](docs/installation.md#open-settings) with the installed version and preferences for this Mac.
-- MouseLane checks GitHub daily and downloads verified updates when pairing and sharing are off. Automatic installation is optional and starts off disabled. Choose **Later** to postpone automatic installation of that version for 24 hours.
-- The pointer switches Macs when it reaches the selected edge in either direction. With two external displays, you can move directly between Monitor 2 and Mac B.
+- The pointer keeps its first step on Mac B when you reverse direction immediately after crossing.
+- When moving back diagonally, you can cross the usable edge before reaching a hot corner. The 24-point corner guards remain in place.
+- Mac A makes fewer corrections to its hidden pointer, and Mac B skips outdated cursor visibility changes.
+
+**Already using 0.4.22 or 0.4.23?** On each Mac, choose **MouseLane → Check for Updates…** or **Update Available (v0.4.27)…**. Disconnect or cancel pairing before choosing **Update Now**.
 
 **Updating from 0.4.20?** [Install the DMG](docs/installation.md#install-and-open-the-app) once on each Mac. You can then manage future updates from Settings.
 
