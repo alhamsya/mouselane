@@ -2,21 +2,20 @@
 
 **Use one mouse and keyboard across two Macs.** Move the pointer to the edge of one screen and start typing on the other Mac. Each Mac runs its own apps. MouseLane sends input over your local network without streaming either screen.
 
-## [Download MouseLane 0.4.41 for macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.41/MouseLane-v0.4.41-universal.dmg)
+## [Download MouseLane 0.4.50 for macOS](https://github.com/alhamsya/mouselane/releases/download/v0.4.50/MouseLane-v0.4.50-universal.dmg)
 
 macOS 13 or later · One universal DMG for Apple silicon and Intel · English interface
 
-[Installation guide](docs/installation.md) · [Release notes](https://github.com/alhamsya/mouselane/releases/tag/v0.4.41) · [SHA-256 checksum](https://github.com/alhamsya/mouselane/releases/download/v0.4.41/MouseLane-v0.4.41-universal.dmg.sha256)
+[Installation guide](docs/installation.md) · [Release notes](https://github.com/alhamsya/mouselane/releases/tag/v0.4.50) · [SHA-256 checksum](https://github.com/alhamsya/mouselane/releases/download/v0.4.50/MouseLane-v0.4.50-universal.dmg.sha256)
 
 > [!IMPORTANT]
-> **Manual download only.** MouseLane 0.4.41 is locally signed and has not been notarized by Apple. Gatekeeper rejected the app during our checks. Keep a working copy before updating and read the [installation guide](docs/installation.md#verify-the-download). The in-app updater still points to 0.4.27.
+> **Manual download only.** MouseLane 0.4.50 is locally signed and has not been notarized by Apple. Gatekeeper rejected the app during our checks. Keep a working copy before updating and read the [installation guide](docs/installation.md#verify-the-download). The in-app updater still points to 0.4.27.
 
-## What’s new in 0.4.41
+## What’s new in 0.4.50
 
-- A delayed mouse movement is less likely to send the pointer back across the edge after you return to Mac A.
-- MouseLane reduces corrections to the hidden pointer as you approach Mac A, including when you return to an external display.
-- Two new [latency measurements](docs/installation.md#inspect-latency-logs) help distinguish time between mouse reports from time waiting for Mac A to process a report.
-- For future in-app updates, MouseLane checks whether macOS allows the new app to run before replacing the installed copy.
+- When you move diagonally from Mac B back to an external monitor on Mac A, MouseLane skips unnecessary corrections to the hidden pointer. This can reduce a brief pause at the edge.
+- If you cross into Mac B and turn back immediately, MouseLane can follow the return without repositioning the pointer on every step.
+- Mac B skips a duplicate final position when it arrives together with the return to Mac A. Clicks and distinct movements still keep their order.
 
 To check the version, choose **MouseLane → About MouseLane** next to the Apple menu. You can also [identify the running copy](docs/installation.md#check-the-version) or [inspect latency logs](docs/installation.md#inspect-latency-logs).
 

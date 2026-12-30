@@ -2,14 +2,14 @@
 
 # Install MouseLane on two Macs
 
-[Download MouseLane 0.4.41](https://github.com/alhamsya/mouselane/releases/download/v0.4.41/MouseLane-v0.4.41-universal.dmg) · [All releases](https://github.com/alhamsya/mouselane/releases)
+[Download MouseLane 0.4.50](https://github.com/alhamsya/mouselane/releases/download/v0.4.50/MouseLane-v0.4.50-universal.dmg) · [All releases](https://github.com/alhamsya/mouselane/releases)
 
 Both Macs need macOS 13 or later and access to the same local network over Wi-Fi or Ethernet. Use the same universal DMG on both Macs. It supports Apple silicon (`arm64`) and Intel (`x86_64`). MouseLane uses English. System settings and dialogs follow your macOS language.
 
 Automated tests cover Apple silicon and the Intel version under Rosetta on Apple silicon. Network performance, permissions across macOS versions, and input on two physical Macs still need testing.
 
 > [!IMPORTANT]
-> **0.4.41 is available by manual download only.** The in-app updater checks the release marked Latest, which remains 0.4.27. Gatekeeper rejected 0.4.41 during our checks. If you rely on MouseLane, keep your working copy until a notarized release is available.
+> **0.4.50 is available by manual download only.** The in-app updater checks the release marked Latest, which remains 0.4.27. Gatekeeper rejected 0.4.50 during our checks. If you rely on MouseLane, keep your working copy until a notarized release is available.
 
 <a id="verifikasi-unduhan"></a>
 
@@ -17,11 +17,11 @@ Automated tests cover Apple silicon and the Intel version under Rosetta on Apple
 
 This package has a local ad hoc signature. Apple has not verified the developer through Developer ID or notarized the app. MouseLane can forward keystrokes and control another Mac. Use it only if you trust the source and the other Mac.
 
-1. Download the [DMG](https://github.com/alhamsya/mouselane/releases/download/v0.4.41/MouseLane-v0.4.41-universal.dmg) and [SHA-256 checksum](https://github.com/alhamsya/mouselane/releases/download/v0.4.41/MouseLane-v0.4.41-universal.dmg.sha256) from **alhamsya** on GitHub. Save both in Downloads with their original names.
+1. Download the [DMG](https://github.com/alhamsya/mouselane/releases/download/v0.4.50/MouseLane-v0.4.50-universal.dmg) and [SHA-256 checksum](https://github.com/alhamsya/mouselane/releases/download/v0.4.50/MouseLane-v0.4.50-universal.dmg.sha256) from **alhamsya** on GitHub. Save both in Downloads with their original names.
 2. Open Terminal and run the following command.
 
    ```sh
-   cd ~/Downloads && shasum -a 256 -c MouseLane-v0.4.41-universal.dmg.sha256
+   cd ~/Downloads && shasum -a 256 -c MouseLane-v0.4.50-universal.dmg.sha256
    ```
 
 3. The result should end in **OK**. If verification fails, stop the installation. A matching checksum confirms that the file matches the published release. It cannot establish that the app is safe.
@@ -31,7 +31,7 @@ This package has a local ad hoc signature. Apple has not verified the developer 
 ## Install and open the app
 
 1. If you’re updating, choose **Disconnect**, then **Quit MouseLane**. Back up your working app before replacing it. Your saved Mac B position carries over. Download the DMG on both Macs or transfer the verified file over AirDrop or USB.
-2. On each Mac, open **MouseLane-v0.4.41-universal.dmg** and drag **MouseLane** to **Applications**. Choose **Replace** if prompted. Eject the disk image and open MouseLane from **Applications**. Look for **0.4.41** in the window title or choose **About MouseLane** from the app menu or menu bar icon.
+2. On each Mac, open **MouseLane-v0.4.50-universal.dmg** and drag **MouseLane** to **Applications**. Choose **Replace** if prompted. Eject the disk image and open MouseLane from **Applications**. Look for **0.4.50** in the window title or choose **About MouseLane** from the app menu or menu bar icon.
 3. If macOS cannot verify the developer, read [Apple’s security guidance](https://support.apple.com/en-us/102445). Only if you trust the source and understand the risks, use **System Settings → Privacy & Security → Open Anyway** for MouseLane if available. Keep Gatekeeper enabled. If macOS reports that the app is damaged or malicious, stop the installation.
 4. Keep a local trackpad or mouse available on each Mac and start with blank documents. Press **Control–Option–G** to disconnect immediately.
 
@@ -39,7 +39,7 @@ This package has a local ad hoc signature. Apple has not verified the developer 
 
 ## Check the version
 
-Open **Finder → Applications → MouseLane**. Check that the window title shows **0.4.41**. With the window active, click **MouseLane** next to the Apple menu and choose **About MouseLane**. The same command is available from the MouseLane menu bar icon.
+Open **Finder → Applications → MouseLane**. Check that the window title shows **0.4.50**. With the window active, click **MouseLane** next to the Apple menu and choose **About MouseLane**. The same command is available from the MouseLane menu bar icon.
 
 If the title only says **MouseLane** and the About command is missing, you may be running an older copy. Choose **Quit MouseLane** or press **⌘Q**, eject the disk image, and reopen MouseLane directly from **Applications**. To check the file version before opening it, select the app in Finder and press **⌘I**.
 
@@ -59,7 +59,7 @@ If the title only says **MouseLane** and the About command is missing, you may b
 
 If **Accessibility** or **Input Monitoring** is on but MouseLane still asks for access, check which copy is running on that Mac.
 
-1. If the permission screen offers **Show This Copy in Finder**, use it to locate the app. Choose **Quit MouseLane**. Make sure 0.4.41 is in **Applications**, eject the installer, then open the app from **Applications**.
+1. If the permission screen offers **Show This Copy in Finder**, use it to locate the app. Choose **Quit MouseLane**. Make sure 0.4.50 is in **Applications**, eject the installer, then open the app from **Applications**.
 2. Select the Mac’s role again and return to MouseLane after checking permissions. If the prompt remains, click **Check Again**.
 3. If MouseLane still asks for the same permission, quit the app. In **System Settings → Privacy & Security**, open the requested permission. If available, use **−** to remove the old MouseLane entry and **+** to add the verified copy from **Applications**. Turn on the permission yourself, then reopen MouseLane.
 
@@ -77,7 +77,7 @@ MouseLane reads the display arrangement from macOS. In **Mac B Position**, **Mac
 - Three local displays in a row give you eight positions for B. Choose the far left, far right, or the top or bottom of any display. Dropping B between two local displays returns it to its previous position.
 - To change placement during a session, bring the pointer back to A and choose **Mac B Position…** from the menu bar. If you connect, remove, or rearrange a display in macOS during a session, reconnect and check the map.
 
-When control moves to B, MouseLane asks macOS to hold and hide A’s pointer. When control returns to A, B’s pointer stays hidden until the next movement. B’s local trackpad remains available. If both pointers move together, press **Control–Option–G**, verify both Macs are running 0.4.41, and note which side and monitor you used. Avoid typing sensitive information during tests.
+When control moves to B, MouseLane asks macOS to hold and hide A’s pointer. When control returns to A, B’s pointer stays hidden until the next movement. B’s local trackpad remains available. If both pointers move together, press **Control–Option–G**, verify both Macs are running 0.4.50, and note which side and monitor you used. Avoid typing sensitive information during tests.
 
 <a id="membuka-pengaturan"></a>
 
@@ -166,7 +166,7 @@ MouseLane ends the session when the connection fails. If the connection silently
 
 ## Inspect latency logs
 
-1. Use MouseLane 0.4.41 on both Macs to get logs from both sides. Once the session is approved and ready, each Mac saves a summary every five seconds.
+1. Use MouseLane 0.4.50 on both Macs to get logs from both sides. Once the session is approved and ready, each Mac saves a summary every five seconds.
 2. When you notice a delay, note the time and choose **MouseLane → Show Latency Log in Finder** on each Mac. During an active session, this also saves the latest measurements. Each Mac stores its own file at `~/Library/Logs/MouseLane/latency.jsonl`.
 3. Compare records with nearby `utc` timestamps. A records the age of input when received (`eventAge`) and how long it waited to send (`relayWait`). B records the time to hand input to macOS (`post`). Both Macs record message round-trip times (`heartbeat`) and TCP statistics when available.
 
