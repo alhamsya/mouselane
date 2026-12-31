@@ -9,7 +9,7 @@ Both Macs need macOS 13 or later and access to the same local network over Wi-Fi
 Automated tests cover Apple silicon and the Intel version under Rosetta on Apple silicon. Network performance, permissions across macOS versions, and input on two physical Macs still need testing.
 
 > [!IMPORTANT]
-> **0.4.50 is available by manual download only.** The in-app updater checks the release marked Latest, which remains 0.4.27. Gatekeeper rejected 0.4.50 during our checks. If you rely on MouseLane, keep your working copy until a notarized release is available.
+> **Gatekeeper may block MouseLane 0.4.50.** The in-app updater follows the release marked Latest on GitHub. Apple has not notarized 0.4.50, and Gatekeeper rejected it during our checks. Keep a backup of your working app. To stay on your current version, turn off **Automatically Install Updates** in **MouseLane → Settings…**.
 
 <a id="verifikasi-unduhan"></a>
 
@@ -93,7 +93,7 @@ Choose **MouseLane → Settings…** or press **⌘,** while MouseLane is active
 
 Turning off automatic checks also turns off automatic downloads and installation. Turning off downloads clears the cached package and disables automatic installation. To allow automatic restarts again, enable all three options.
 
-For future releases in the update feed, choose **Check for Updates…** to check manually, even with automatic checks off. If **Update Available** appears, select it to read the release notes. Choose **Later** to postpone automatic installation of that version for 24 hours. To install now, end the session or cancel pairing on this Mac, then choose **Update Now**. MouseLane checks the package signature and app version before replacing the app. macOS may ask for approval again.
+Choose **Check for Updates…** to check manually, even with automatic checks off. If **Update Available** appears, select it to read the release notes. Choose **Later** to postpone automatic installation of that version for 24 hours. To install now, end the session or cancel pairing on this Mac, then choose **Update Now**. MouseLane checks the package signature and app version before replacing the app. macOS may ask for approval again.
 
 Updates come from GitHub Releases. Starting with 0.4.41, MouseLane checks whether macOS will allow the new app to run before replacing the installed copy. If macOS blocks the update, keep the working version and check the release notes. MouseLane checks the version locally and does not send your input, session logs or pairing information to GitHub. You can still share input on a local network without internet access.
 

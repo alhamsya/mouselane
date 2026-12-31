@@ -9,7 +9,7 @@ macOS 13 or later · One universal DMG for Apple silicon and Intel · English in
 [Installation guide](docs/installation.md) · [Release notes](https://github.com/alhamsya/mouselane/releases/tag/v0.4.50) · [SHA-256 checksum](https://github.com/alhamsya/mouselane/releases/download/v0.4.50/MouseLane-v0.4.50-universal.dmg.sha256)
 
 > [!IMPORTANT]
-> **Manual download only.** MouseLane 0.4.50 is locally signed and has not been notarized by Apple. Gatekeeper rejected the app during our checks. Keep a working copy before updating and read the [installation guide](docs/installation.md#verify-the-download). The in-app updater still points to 0.4.27.
+> **Gatekeeper may block MouseLane 0.4.50.** Apple has not notarized this locally signed app. Gatekeeper rejected it during our checks. Before using **Check for Updates…** or installing the DMG, keep a backup of your working app and read the [installation guide](docs/installation.md#verify-the-download).
 
 ## What’s new in 0.4.50
 
